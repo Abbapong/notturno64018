@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Notturno 2359</title>
+<meta name="claude:search" content="Party game dal vivo per Capodanno ambientato su un treno notturno: due squadre segrete, missioni nascoste, telefonate del Capotreno, bluff e giurie. Ogni ospite gioca dal telefono e un tabellone a palette mostra i punteggi in tempo reale. Gioco di deduzione sociale, simile a Mafia o Lupus in tabula, in italiano.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* Velluto da carrozza letto, tabellone a palette, biglietti di cartoncino */
+:root{color-scheme:dark;--vel:#4a0f1f;--vel2:#35091533;--deep:#340914;--board:#141113;--flap:#242023;--txt:#fbf1e0;--dim:#e2bfb4;--sig:#ffd23f;--card:#f4e4bf;--ink:#2a1216;--ink2:#6d4a42;--alba:#ff8b45;--ombra:#8db8ff;--line:#7b3040;--h:"Barlow Condensed","Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--vel);color:var(--txt);font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--h);font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,8vw,84px)}h2{font-size:32px}h3{font-size:24px}p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;min-height:48px;border-radius:8px;padding:10px 18px;font-family:var(--h);font-weight:600;font-size:21px;line-height:1.1;background:var(--sig);color:var(--ink)}
+button.g{background:#ffffff14;color:var(--txt);box-shadow:inset 0 0 0 1.5px #ffffff40}
+button.d{background:var(--ink);color:var(--card)}button.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+a.lk{display:grid;place-items:center;min-height:48px;border-radius:8px;padding:10px 18px;font:600 21px/1.1 var(--h);background:var(--ink);color:var(--card);text-decoration:none}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--sig);outline-offset:3px}
+input,select{width:100%;min-height:50px;border-radius:8px;border:2px solid var(--ink2);background:#fffaf0;color:var(--ink);padding:8px 12px;font-size:18px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>button{flex:1 1 130px}.gap{display:grid;gap:14px}
+.dim{color:var(--dim)}.sm{font-size:15px}
+.tk{background:var(--card);color:var(--ink);border-radius:10px;padding:18px;-webkit-mask:radial-gradient(circle 9px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 9px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
+.tk .dim{color:var(--ink2)}.tk :focus-visible{outline-color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.home{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,64px);align-items:center;max-width:1240px;margin:auto;padding:clamp(18px,4vw,56px) max(5vw,16px)}
+.home .lead{font-size:20px;max-width:34ch}
+.win{display:block;width:100%;height:auto;border-radius:44px;box-shadow:0 0 0 10px #24060d,0 0 0 16px #a8783f,0 22px 0 6px #2b0710}
+.poles{animation:pol 5s linear infinite}@keyframes pol{to{transform:translateX(-400px)}}
+.rules{background:var(--card);color:var(--ink);padding:clamp(28px,5vw,64px) max(5vw,16px)}
+.rules>div{max-width:1100px;margin:auto}
+.rules dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px 36px;margin:24px 0 0}
+.rules dt{font:700 24px/1.1 var(--h);margin-bottom:4px}.rules dd{margin:0}
+.stops{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:0 28px}
+.stops li{padding:10px 0;border-top:2px solid var(--ink)}.stops b{font:700 20px/1.1 var(--h);display:block}
+@media(max-width:760px){.home{grid-template-columns:minmax(0,1fr)}.home .pic{order:-1;padding:14px 14px 18px}.win{border-radius:28px}}
+/* app telefono */
+.app{max-width:620px;margin:auto;min-height:100%;padding:0 16px 104px;display:grid;gap:16px;align-content:start}
+.top{display:flex;gap:8px;align-items:center;padding:12px 0 0}.top b{font:700 22px/1 var(--h);flex:1}
+.top button{min-height:44px;font-size:18px;padding:6px 12px}
+.dot{width:12px;height:12px;border-radius:50%;background:#ff6a55}.dot.on{background:#7fe08a}
+.nav{position:fixed;inset:auto 0 0;background:var(--board);display:flex;justify-content:center;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+.nav button{flex:1;max-width:150px;background:none;color:#cbbcb4;font-size:18px;padding:6px 2px;position:relative}.nav .on{color:var(--ink);background:var(--sig)}
+.nav i{position:absolute;top:2px;right:8px;background:#ff5a45;color:#fff;border-radius:20px;font:600 14px/20px var(--h);min-width:20px;padding:0 5px}
+.me{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center}.me .pt{font:700 52px/1 var(--h)}
+.av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:700 22px/1 var(--h);color:#22090f;flex:none}
+.house{width:100%;text-align:left;border-radius:10px;padding:14px 16px;background:#24060d;color:var(--txt);font-size:20px}
+.house.f0{background:var(--alba);color:#2a0d00}.house.f1{background:var(--ombra);color:#06183a}
+.now{background:var(--board);border-radius:12px;padding:18px;display:grid;gap:12px}.now h2{color:var(--sig)}
+.cd{font:700 40px/1 var(--h);font-variant-numeric:tabular-nums}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}.pick button{padding:8px}
+.pick button[aria-pressed=true]{background:var(--sig);color:var(--ink)}
+.bids{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.bids button{padding:4px}
+.feed{list-style:none;margin:0;padding:0}.feed li{padding:9px 0;border-top:1px solid var(--line)}
+.mis{width:100%;text-align:left;display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:center;font:500 18px/1.35 Barlow,sans-serif;background:none;color:inherit;padding:0;border-radius:4px}
+.mis b{font:700 44px/1 var(--h);text-align:center}.mis small{display:block;font-size:15px;color:var(--ink2)}
+.punch{font:700 20px/1 var(--h);border:3px solid currentColor;border-radius:6px;padding:6px 10px;transform:rotate(-3deg);display:inline-block;justify-self:start}
+.ok{color:#17663a}.no{color:#a5182a}
+.nt{display:grid;grid-template-columns:auto 1fr auto auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.nt button{min-height:44px;padding:4px 12px;font-size:18px}.nt .a[aria-pressed=true]{background:var(--alba);color:#2a0d00}.nt .b[aria-pressed=true]{background:var(--ombra);color:#06183a}
+.ov{position:fixed;inset:0;z-index:20;background:#1c0309e8;display:grid;place-items:center;padding:16px;overflow:auto}
+.ov>.box{background:var(--card);color:var(--ink);border-radius:14px;padding:22px;max-width:480px;width:100%;display:grid;gap:14px;max-height:92vh;overflow:auto}
+.ov .rules{padding:0}
+.call{background:linear-gradient(#141113,#3b0c19);text-align:center;align-content:space-between;padding:60px 24px}
+.call .pic{width:120px;height:120px;margin:auto;animation:shk .5s infinite alternate}@keyframes shk{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.call .say{font-size:22px;line-height:1.45;max-width:30ch;min-height:9em;margin:auto}
+.call .row{width:min(100%,420px)}
+.toast{position:fixed;left:16px;right:16px;bottom:96px;z-index:30;background:var(--sig);color:var(--ink);border-radius:10px;padding:14px 18px;font-weight:600;max-width:560px;margin:auto}
+/* tabellone */
+.tv{min-height:100%;padding:clamp(14px,2vw,36px);display:grid;gap:clamp(14px,1.8vw,30px);grid-template-rows:auto 1fr auto}
+.tv header{display:flex;gap:20px;align-items:end;flex-wrap:wrap}.tv header h1{font-size:clamp(34px,4vw,76px);flex:1}
+.tv .clk{font:700 clamp(34px,4vw,76px)/1 var(--h);font-variant-numeric:tabular-nums}
+.tv main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(14px,2vw,36px);align-items:start}
+@media(max-width:480px){.bd .r{font-size:17px}.bd .fl{gap:1px}}.tv .gap .bd{max-width:1100px;width:100%;margin:auto}.tv .qr{max-width:min(100%,62vh)}.bd{background:var(--board);border-radius:12px;padding:clamp(10px,1.3vw,24px);box-shadow:0 8px 0 #2b0710}
+.bd .hd,.bd .r{display:grid;grid-template-columns:2em minmax(0,1fr) 2.9em;gap:.5em;align-items:center}
+.bd .hd{color:var(--sig);font:600 clamp(16px,1.3vw,26px)/1 var(--h);padding-bottom:.6em}
+.bd .r{font:600 clamp(19px,2.35vw,46px)/1 var(--h);padding:.13em 0}
+.fl{display:flex;gap:2px}.fl i{font-style:normal;flex:1 1 0;height:1.32em;display:grid;place-items:center;background:linear-gradient(var(--flap) 49%,#000 49%,#000 51%,#2d282b 51%);border-radius:3px;overflow:hidden}
+.fl i.c{animation:flip .5s steps(6) both}@keyframes flip{from{transform:scaleY(.05);color:var(--sig)}}
+.fl.n i{color:var(--sig)}.fl.f0 i{color:var(--alba)}.fl.f1 i{color:var(--ombra)}
+.sd{display:grid;gap:clamp(12px,1.4vw,26px)}.sd .cd{font-size:clamp(48px,6vw,120px)}.sd h2{font-size:clamp(28px,3vw,56px)}
+.sd p,.sd li{font-size:clamp(16px,1.25vw,25px)}
+.qr{background:#fff;border-radius:10px;padding:10px;max-width:420px;width:100%}.qr svg{display:block;width:100%;height:auto}
+.rt{display:grid;grid-template-columns:repeat(13,1fr);list-style:none;margin:0;padding:0}
+.rt li{border-top:6px solid var(--line);padding:12px 4px 0 0;position:relative;font:600 clamp(13px,1vw,20px)/1.1 var(--h);color:var(--dim)}
+.rt li::before{content:"";position:absolute;top:-13px;left:0;width:20px;height:20px;border-radius:50%;background:var(--line)}
+.rt .p{border-color:var(--sig)}.rt .p::before,.rt .c::before{background:var(--sig)}.rt .c{color:var(--sig)}
+@media(max-width:860px){.tv main{grid-template-columns:minmax(0,1fr)}.rt{display:none}}
+.demo{background:var(--sig);color:var(--ink);padding:8px 16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;font-weight:600}.demo button{min-height:44px;font-size:17px;padding:4px 14px;background:var(--ink);color:var(--card)}
+.win0{background:var(--alba);color:#2a0d00}.win1{background:var(--ombra);color:#06183a}.wn{border-radius:14px;padding:24px;display:grid;gap:8px}.wn h1{font-size:clamp(40px,7vw,90px)}
+details{border-top:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font:600 22px/1.3 var(--h);min-height:36px}details li{margin:6px 0}
+</style>
+<div id="app"></div><div id="ov"></div><div id="ts" aria-live="polite"></div>
+
+<script>
+{
+'use strict';
+/* ───────── utilità ───────── */
+const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const hash=s=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return 4294967296*(2097151&b)+(a>>>0)};
+const rng=s=>{let a=hash(s)>>>0;return n=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return Math.floor(((t^t>>>14)>>>0)/4294967296*n)}};
+const shuf=(arr,s)=>{const a=[...arr],r=rng(s);for(let i=a.length-1;i>0;i--){const j=r(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const uid=(n,abc='abcdefghjkmnpqrstuvwxyz23456789')=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>abc[b%abc.length]).join('');
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}},del(k){try{localStorage.removeItem(k)}catch{}}};
+const mmss=ms=>{const s=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(s/3600);return (h?h+':'+String(Math.floor(s%3600/60)).padStart(2,'0'):Math.floor(s/60))+':'+String(s%60).padStart(2,'0')};
+const sg=n=>n>0?'+'+n:n<0?'−'+-n:'0';
+/* I testi delle missioni sono codificati apposta: chi pubblica il sito deve poter giocare. Non decodificateli! */
+const DECK=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob('eyJkZW1vIjp7InciOlsiYXNjZW5zb3JlIiwicGluZ3Vpbm8iLCJ0cmFwYW5vIiwibGFtcGFkaW5hIl0sImQiOltbIkZhaSBmYXJlIGEge1R9IHVuIGdpcm8gY29tcGxldG8gc3Ugc2Ugc3Rlc3NvLiIsIkNvbnZpbmNpIHtUfSBhIG1vc3RyYXJ0aSB1bmEgZm90byBkZWwgMjAyMC4iXSxbIkNvbnZpbmNpIHtUfSBjaGUgaGFpIG1hbmdpYXRvIGNvbiB1biBjYW50YW50ZSBmYW1vc28uIiwiRmFpIGNyZWRlcmUgYSB7VH0gY2hlIGxhIG11c2ljYSBsJ2FiYmlhIHNjZWx0YSBpbCB2aWNpbm8uIl0sWyJGYWkgc3RyaW5nZXJlIGxhIG1hbm8gYSB7VH0gZSB7VX0gY29uIGFyaWEgc29sZW5uZS4iLCJGYWkgc2NhbWJpYXJlIGRpIHBvc3RvIHtUfSBlIHtVfS4iXSxbIkZhaSBwYXJ0aXJlIHVuIGFwcGxhdXNvIGdlbmVyYWxlIGRlZGljYXRvIGEge1R9LiIsIkZhaSBjYW50YXJlIGEge1R9IHVuIHJpdG9ybmVsbG8gZGF2YW50aSBhZCBhbG1lbm8gdHJlIHBlcnNvbmUuIl1dfSwicHJvdmEiOnsidyI6WyJhc2NlbnNvcmUiLCJsYXZhdHJpY2UiLCJwaW5ndWlubyIsInJvdG9uZGEiLCJjb25nZWxhdG9yZSIsImNvbW1lcmNpYWxpc3RhIiwib21icmVsbG9uZSIsInNlbWFmb3JvIiwidHJhcGFubyIsImx1bWFjYSIsInBhcnJ1Y2NoaWVyZSIsInphbnphcmEiLCJib2xsZXR0YSIsInRyYXR0b3JlIiwiY2Fub3R0aWVyYSIsImZvcm1pY2FpbyIsImNydWNpdmVyYmEiLCJzb3R0b21hcmlubyIsImNhbGRhaWEiLCJiZW56aW5haW8iLCJtYW5kb2xpbm8iLCJmZW5pY290dGVybyIsImNpdG9mb25vIiwicGFyYWNhZHV0ZSJdLCJkIjpbWyJGYXR0aSB2ZXJzYXJlIGRhIGJlcmUgZGEge1R9IHBlciBkdWUgdm9sdGUgbmVsbGEgc3Rlc3NhIHNlcmF0YS4iLCJGYWkgdG9nbGllcmUgbGUgc2NhcnBlIGEge1R9LCBjb24gdW5hIHNjdXNhIHF1YWxzaWFzaS4iLCJGYXR0aSBwcmVzdGFyZSBkYSB7VH0gdW4gb2dnZXR0byBwZXJzb25hbGUgZSB0aWVuaWxvIHBlciBhbG1lbm8gZGllY2kgbWludXRpLiIsIkZhaSBhbHphcmUge1R9IGRhbCBzdW8gcG9zdG8gdHJlIHZvbHRlIGluIHVuIHF1YXJ0byBkJ29yYS4iLCJGYWkgaW1pdGFyZSBhIHtUfSBpbCB2ZXJzbyBkaSB1biBhbmltYWxlLiIsIkNvbnZpbmNpIHtUfSBhIGZhcnRpIHZlZGVyZSBsYSBwcmltYSBmb3RvIGRlbGxhIHN1YSBnYWxsZXJpYS4iLCJGYWkgZGlzZWduYXJlIHF1YWxjb3NhIGEge1R9IHN1IHVuIHRvdmFnbGlvbG8gZSBjb25zZXJ2YSBpbCBkaXNlZ25vLiIsIkZhaSBpbmRvc3NhcmUgYSB7VH0gdW4gYWNjZXNzb3JpbyBjaGUgYXBwYXJ0aWVuZSBhIHVuJ2FsdHJhIHBlcnNvbmEuIiwiRmFpIGNvbnRhcmUgYWQgYWx0YSB2b2NlIHtUfSBmaW5vIGFkIGFsbWVubyBkaWVjaS4iLCJCYXR0aSBpbCBjaW5xdWUgY29uIHtUfSB0cmUgdm9sdGUsIHBlciB0cmUgbW90aXZpIGRpdmVyc2kuIiwiRmFpIG1ldHRlcmUge1R9IGluIGVxdWlsaWJyaW8gc3UgdW5hIGdhbWJhIHNvbGEgcGVyIGRpZWNpIHNlY29uZGkuIiwiRmF0dGkgZmFyZSBkYSB7VH0gdW4gY29tcGxpbWVudG8gY2hlIG5vbiByaWd1YXJkaSBsJ2FzcGV0dG8uIl0sWyJDb252aW5jaSB7VH0gY2hlIGRhIGJhbWJpbm8gaGFpIHZpbnRvIHVuYSBnYXJhIGltcHJvYmFiaWxlLiBEZXZlIGZhcnRpIGFsbWVubyB1bmEgZG9tYW5kYSBpbiBtZXJpdG8uIiwiRmFpIGNyZWRlcmUgYSB7VH0gY2hlIHN0YWkgc2VyaWFtZW50ZSBwZW5zYW5kbyBkaSB0cmFzZmVyaXJ0aSBpbiB1biBwYWVzZSBhc3N1cmRvLiIsIkNvbnZpbmNpIHtUfSBjaGUgZXNpc3RlIHVuYSB0cmFkaXppb25lIGRpIENhcG9kYW5ubyBjaGUgaGFpIGFwcGVuYSBpbnZlbnRhdG8uIiwiRmFpIGNyZWRlcmUgYSB7VH0gZGkgYXZlcmUgdW5hIHBhdXJhIG1vbHRvIGluc29saXRhLiIsIlJhY2NvbnRhIGEge1R9IHVuYSBmYWxzYSBub3RpemlhIGlubm9jdWEgc3VnbGkgYW5pbWFsaS4gRGV2ZSByZWFnaXJlIGNvbiBzdHVwb3JlLiIsIkNvbnZpbmNpIHtUfSBjaGUgaGFpIGdpw6AgdmlzdG8gcXVlbCBmaWxtIG8gcXVlbGxhIHNlcmllIGNoZSBpbiByZWFsdMOgIG5vbiBlc2lzdGUuIiwiRmFpIGNyZWRlcmUgYSB7VH0gY2hlIHVuIHR1byBwYXJlbnRlIGhhIHVuIGxhdm9ybyBiaXp6YXJyby4iLCJDb252aW5jaSB7VH0gY2hlIHN0YXNlcmEgaGFpIGdpw6AgY29tcGxldGF0byB0dXR0ZSBsZSB0dWUgbWlzc2lvbmkuIiwiRmFpIGNyZWRlcmUgYSB7VH0gY2hlIHRpIHNlaSBpc2NyaXR0byBhIHVuIGNvcnNvIHJpZGljb2xvIHBlciBsJ2Fubm8gbnVvdm8uIiwiQ29udmluY2kge1R9IGNoZSB1bmEgcGFyb2xhIGl0YWxpYW5hIGludmVudGF0YSBkYSB0ZSBlc2lzdGUgZGF2dmVyby4iLCJGYWkgY3JlZGVyZSBhIHtUfSBjaGUgaWwgQ2Fwb3RyZW5vIHRpIGhhIHRlbGVmb25hdG8gdW5hIHZvbHRhIGluIHBpw7kgZGVnbGkgYWx0cmkuIiwiQ29udmluY2kge1R9IGNoZSB1biBvZ2dldHRvIHF1YWx1bnF1ZSBkZWxsYSBjYXNhIGhhIHVuYSBzdG9yaWEgY3VyaW9zYS4iXSxbIkZhaSBkaXNjdXRlcmUge1R9IGUge1V9IHBlciBhbG1lbm8gdW4gbWludXRvIHN1IHF1YWxlIHNpYSBpbCBtaWdsaW9yIGRvbGNlIGRlbGxlIGZlc3RlLiIsIkZhaSBpbiBtb2RvIGNoZSB7VH0gZSB7VX0gc2kgZmFjY2lhbm8gdW4gc2VsZmllIGluc2llbWUsIHNlbnphIGRpIHRlLiIsIkZhaSBicmluZGFyZSB7VH0gZSB7VX0gYSBxdWFsY29zYSBkaSBhc3N1cmRvIHNjZWx0byBkYSB0ZS4iLCJQb3J0YSB7VH0gZSB7VX0gZGEgc29saSBuZWxsYSBzdGVzc2Egc3RhbnphIHBlciBhbG1lbm8gdW4gbWludXRvLiIsIkZhaSBzZmlkYXJlIHtUfSBlIHtVfSBhIHNhc3NvLCBjYXJ0YSwgZm9yYmljZS4iLCJGYWkgZGlyZSBhIHtUfSB1bmEgY29zYSBjYXJpbmEgc3Uge1V9LCBtZW50cmUge1V9IGFzY29sdGEuIiwiRmFpIGJhbGxhcmUge1R9IGUge1V9IGluc2llbWUgcGVyIGFsbWVubyBxdWluZGljaSBzZWNvbmRpLiIsIkZhaSBzY2FtYmlhcmUgdW4gb2dnZXR0byB0cmEge1R9IGUge1V9IHBlciBhbG1lbm8gZGllY2kgbWludXRpLiIsIkZhaSBjb25mcm9udGFyZSBhIHtUfSBlIHtVfSBsJ2FsdGV6emEsIHNjaGllbmEgY29udHJvIHNjaGllbmEuIiwiRmFpIHJhY2NvbnRhcmUgYSB7VH0gZSB7VX0gY29tZSBzaSBzb25vIGNvbm9zY2l1dGksIGRhdmFudGkgYSB0ZS4iLCJGYWkgbWV0dGVyZSB7VH0gZSB7VX0gYWkgZHVlIGxhdGkgb3Bwb3N0aSBkZWwgdGF2b2xvIG8gZGVsIGRpdmFubywgdXNhbmRvIHVuYSBzY3VzYS4iLCJGYWkgZmFyZSBhIHtUfSBsJ2ltaXRhemlvbmUgZGkge1V9LiJdLFsiRmFpIGNhbnRhcmUgYSB7VH0gYWxtZW5vIHVuIHZlcnNvIGRhdmFudGkgYSBxdWF0dHJvIHBlcnNvbmUuIiwiT3JnYW5penphIHVuYSBmb3RvIGRpIGdydXBwbyBpbiBjdWkge1R9IHN0YSBlc2F0dGFtZW50ZSBhbCBjZW50cm8uIiwiRmFpIHBhcnRpcmUgdW4gY29ybyBjb24gaWwgbm9tZSBkaSB7VH0sIGNhbnRhdG8gZGEgYWxtZW5vIHF1YXR0cm8gcGVyc29uZS4iLCJGYWkgZmFyZSBhIHtUfSB1biBicmV2ZSBkaXNjb3JzbyBpbiBwaWVkaSwgY29uIHR1dHRpIGluIHNpbGVuemlvLiIsIkNvbnZpbmNpIHtUfSBlIGFsbWVubyBhbHRyZSBkdWUgcGVyc29uZSBhIGNlcmNhcmUgY29uIHRlIHVuIG9nZ2V0dG8gY2hlIG5vbiBoYWkgcGVyc28uIiwiRmFpIHBhcnRpcmUgdW4gdHJlbmlubyBjaGUgY29pbnZvbGdhIHtUfSBlIGFsbWVubyBhbHRyZSB0cmUgcGVyc29uZS4iLCJGYWkgYW1tZXR0ZXJlIGEge1R9LCBkYXZhbnRpIGFkIGFsdHJpLCB1bmEgY29zYSBpbWJhcmF6emFudGUgbWEgZGl2ZXJ0ZW50ZS4iLCJGYWkgZmFyZSBhIHtUfSBsYSB2b2NlIGRhIGFubnVuY2lhdG9yZSBkaSBzdGF6aW9uZSBwZXIgcHJlc2VudGFyZSBsYSBwcm9zc2ltYSBwb3J0YXRhIG8gY2Fuem9uZS4iLCJGYWkgY2FtYmlhcmUgcG9zdG8gYWQgYWxtZW5vIGNpbnF1ZSBwZXJzb25lIG5lbGxvIHN0ZXNzbyBtb21lbnRvLCB7VH0gY29tcHJlc28gbmVsIGdpcm8uIiwiRmFpIHPDrCBjaGUge1R9IHJhY2NvbnRpIHVuYSBiYXJ6ZWxsZXR0YSBlIGNoZSBhbG1lbm8gdHJlIHBlcnNvbmUgbGEgYXNjb2x0aW5vIGZpbm8gaW4gZm9uZG8uIiwiQ29udmluY2kge1R9IGEgcml2ZWxhcnRpIHVuYSBkZWxsZSBzdWUgbWlzc2lvbmksIHZlcmEgbyBmYWxzYSBjaGUgc2lhLiIsIkZhaSBwYXJ0aXJlIHVuIGFwcGxhdXNvIGdlbmVyYWxlIHBlciB7VH0gc2VuemEgc3BpZWdhcmUgaWwgbW90aXZvLiJdXX0sImNhcG9kYW5ubyI6eyJ3IjpbImNhc2VsbG8iLCJtYXRlcmFzc28iLCJnaXJhZmZhIiwiYXNwaXJhcG9sdmVyZSIsIm5vdGFpbyIsInRlcm1vc2lmb25lIiwiY2Fycm96emllcmUiLCJtZWxhbnphbmEiLCJuYXZpZ2F0b3JlIiwiY29uZG9taW5pbyIsInZpZ2lsZSIsInBpZ2lhbWEiLCJhc3Ryb25hdXRhIiwiY2Vyb3R0byIsImdvbmRvbGEiLCJzY29udHJpbm8iLCJ0b21iaW5vIiwiYXJtYWRpbGxvIiwiYmlkZWxsbyIsImdyb25kYWlhIiwibGFtcGFkYXJpbyIsInBhdHRpbmkiLCJ0ZW1wb3JhbGUiLCJ6YWlubyJdLCJkIjpbWyJGYXR0aSBsZWdnZXJlIGRhIHtUfSBsJ3VsdGltbyBtZXNzYWdnaW8gaW5ub2N1byBjaGUgaGEgcmljZXZ1dG8uIiwiRmFpIHNjcml2ZXJlIGEge1R9IHVuIHByb3Bvc2l0byBwZXIgbCdhbm5vIG51b3ZvIGUgZmF0dGVsbyBjb25zZWduYXJlLiIsIkZhdHRpIGFjY29tcGFnbmFyZSBkYSB7VH0gZnVvcmkgZGFsbGEgc3RhbnphIHBlciByaXZlbGFyZSB1biBzZWdyZXRvIGNoZSBub24gaGFpLiIsIkZhaSBjaGl1ZGVyZSBnbGkgb2NjaGkgYSB7VH0gcGVyIGFsbWVubyBkaWVjaSBzZWNvbmRpLiIsIkZhaSBhc3NhZ2dpYXJlIGEge1R9IHVuIGFiYmluYW1lbnRvIGRpIGNpYmkgaW5zb2xpdG8sIHNjZWx0byBkYSB0ZS4iLCJGYXR0aSBpbnNlZ25hcmUgZGEge1R9IHF1YWxjb3NhIGNoZSBzYWkgZ2nDoCBmYXJlIGJlbmlzc2ltby4iLCJGYWkgZmFyZSBhIHtUfSB1bmEgZmFjY2lhIGJ1ZmZhIGUgZm90b2dyYWZhbGEuIiwiRmFpIGRpcmUgYSB7VH0gwqtoYWkgcmFnaW9uZSB0dcK7IHBlciBkdWUgdm9sdGUuIiwiRmFpIGNhbW1pbmFyZSB7VH0gYWxsJ2luZGlldHJvIHBlciBhbG1lbm8gY2lucXVlIHBhc3NpLiIsIkZhdHRpIGRhcmUgZGEge1R9IHVuIHNvcHJhbm5vbWUgbnVvdm8gZSBmYXR0aSBjaGlhbWFyZSBjb3PDrCBhbG1lbm8gdW5hIHZvbHRhLiIsIkZhaSByZWNpdGFyZSBhIHtUfSBsJ2FsZmFiZXRvLCBvIGJ1b25hIHBhcnRlLCBhbCBjb250cmFyaW8uIiwiRmFpIGFubnVzYXJlIHF1YWxjb3NhIGEge1R9IGUgY2hpZWRpIHVuIHBhcmVyZSBkYSBzb21tZWxpZXIuIl0sWyJGYWkgY3JlZGVyZSBhIHtUfSBjaGUgdHUgY29ub3NjYSBnacOgIGlsIG5vbWUgZGkgdW4gc3VvIGNvbXBhZ25vIGRpIExpbmVhLiIsIkNvbnZpbmNpIHtUfSBjaGUgdW4gcGlhdHRvIG8gdW5vIHNuYWNrIGRlbGxhIHNlcmF0YSBjb250aWVuZSB1biBpbmdyZWRpZW50ZSBzZWdyZXRvIGlubm9jdW8gZSBpbXByb2JhYmlsZS4iLCJGYWkgY3JlZGVyZSBhIHtUfSBjaGUgdW5hIHZvbHRhIHNlaSBmaW5pdG8gaW4gdGVsZXZpc2lvbmUuIiwiQ29udmluY2kge1R9IGNoZSBsYSB2b3N0cmEgYW1pY2l6aWEgw6ggaW5pemlhdGEgaW4gdW4gbW9kbyBkaXZlcnNvIGRhIGNvbWUgcmljb3JkYS4iLCJGYWkgY3JlZGVyZSBhIHtUfSBkaSBzYXBlciBsZWdnZXJlIGlsIGZ1dHVybyBlIGZhaSB1bmEgcHJldmlzaW9uZSByaWRpY29sYS4iLCJDb252aW5jaSB7VH0gY2hlIHVuJ2FsdHJhIHBlcnNvbmEgbmVsbGEgc3RhbnphIGhhIHVuIHRhbGVudG8gbmFzY29zdG8gY2hlIG5vbiBoYS4iLCJGYWkgY3JlZGVyZSBhIHtUfSBjaGUgdHUgbm9uIGFiYmlhIG1haSB2aXN0byB1biBmaWxtIGNoZSB0dXR0aSBjb25vc2Nvbm8uIiwiQ29udmluY2kge1R9IGNoZSBzdGFzZXJhIHNlaSBhIHplcm8gbWlzc2lvbmkgY29tcGxldGF0ZSBlIGNoaWVkaSBhaXV0by4iLCJGYWkgY3JlZGVyZSBhIHtUfSBkaSBhdmVyIGdpw6Agc2NlbHRvIHVuIG5vbWUgYXNzdXJkbyBwZXIgdW4gZnV0dXJvIGFuaW1hbGUgZG9tZXN0aWNvLiIsIkNvbnZpbmNpIHtUfSBjaGUgZXNpc3RlIHVubyBzcG9ydCBpbnZlbnRhdG8gZGEgdGUsIGNvbiBhbG1lbm8gZHVlIHJlZ29sZS4iLCJGYWkgY3JlZGVyZSBhIHtUfSBjaGUgaWwgQ2Fwb3RyZW5vIHRpIGhhIGRhdG8gdW4gaW5jYXJpY28gc3BlY2lhbGUuIiwiUmFjY29udGEgYSB7VH0gdW4gc29nbm8gaW52ZW50YXRvIGluIGN1aSBjb21wYXJlLCBlIGZhdHRpIGNoaWVkZXJlIGNvbWUgZmluaXNjZS4iXSxbIkZhaSBnaXVyYXJlIHF1YWxjb3NhIGRpIGFzc3VyZG8gYSB7VH0gY29uIHtVfSBjb21lIHRlc3RpbW9uZS4iLCJGYWkgaW5kb3ZpbmFyZSBhIHtUfSBsJ2V0w6AgZGkgdW4gcGFyZW50ZSBkaSB7VX0uIiwiRmFpIGZhcmUgYSB7VH0gZSB7VX0gdW5hIGdhcmEgZGkgc2d1YXJkaS4iLCJGYWkgc3Vzc3VycmFyZSBxdWFsY29zYSBkYSB7VH0gYWxsJ29yZWNjaGlvIGRpIHtVfSwgbWVudHJlIHR1IG9zc2VydmkuIiwiRmFpIHNjZWdsaWVyZSBhIHtUfSBlIHtVfSB1bmEgY2Fuem9uZSBpbnNpZW1lIGUgZmFsbGEgcGFydGlyZS4iLCJGYWkgZmFyZSBhIHtUfSB1bmEgZG9tYW5kYSBtb2x0byBzZXJpYSBhIHtVfSBzdSB1biBhcmdvbWVudG8gc2Npb2Njby4iLCJGYWkgZGVjaWRlcmUgYSB7VH0gZSB7VX0gaW5zaWVtZSB1biBhbmltYWxlIGNoZSB0aSByYXBwcmVzZW50aS4iLCJDb252aW5jaSB7VH0gY2hlIHtVfSBzdGEgc3ZvbGdlbmRvIHVuYSBtaXNzaW9uZSBwcm9wcmlvIGFkZXNzby4iLCJGYWkgaW52ZW50YXJlIGEge1R9IGUge1V9IHVuYSBzdHJldHRhIGRpIG1hbm8gc2VncmV0YS4iLCJGYWkgbWlzdXJhcmUgYSB7VH0gZSB7VX0gY2hpIHRyYXR0aWVuZSBwacO5IGEgbHVuZ28gdW5hIHJpc2F0YS4iLCJGYWkgY29uc2VnbmFyZSBkYSB7VH0gYSB7VX0gdW4gb2dnZXR0byBzZW56YSBzcGllZ2FyZ2xpIGlsIHBlcmNow6kuIiwiRmFpIGNoaWVkZXJlIHNjdXNhIGRhIHtUfSBhIHtVfSBwZXIgcXVhbGNvc2EgZGkgaW52ZW50YXRvLiJdLFsiRmFpIGZhcmUgYSB7VH0gaWwgY29udG8gYWxsYSByb3Zlc2NpYSBkYSBkaWVjaSwgY29uIGFsbWVubyB0cmUgcGVyc29uZSBjaGUgc2kgdW5pc2Nvbm8uIiwiQ29udmluY2kgYWxtZW5vIHF1YXR0cm8gcGVyc29uZSBhIGRpcmUgwqtCdW9uIEZlcnJhZ29zdG/CuyBhIHtUfS4iLCJGYWkgbWltYXJlIHVuIGZpbG0gYSB7VH0gZSBmYWxsbyBpbmRvdmluYXJlIGFkIGFsbWVubyB0cmUgcGVyc29uZS4iLCJGYWkgc8OsIGNoZSB7VH0gZmluaXNjYSBhbCBjZW50cm8gZGkgdW4gY2VyY2hpbyBmb3JtYXRvIGRhIGFsbWVubyBxdWF0dHJvIHBlcnNvbmUuIiwiT3JnYW5penphIHVuYSB2b3RhemlvbmUgcGVyIGFsemF0YSBkaSBtYW5vIHN1IHVuIHRlbWEgcmlkaWNvbG8gY2hlIHJpZ3VhcmRpIHtUfS4iLCJGYWkgZmFyZSBhIHtUfSB1bmEgcHJldmlzaW9uZSBzdWxsJ2Fubm8gbnVvdm8gZGkgY2lhc2N1bm8gZGkgYWxtZW5vIHRyZSBwcmVzZW50aS4iLCJDcmVhIGRpZWNpIHNlY29uZGkgZGkgc2lsZW56aW8gdG90YWxlIG5lbGxhIHN0YW56YSwgY29uIHtUfSBwcmVzZW50ZS4iLCJGYWkgcGFydGlyZSB1bmEgb2xhIGRhIHtUfSBjaGUgYXR0cmF2ZXJzaSBhbG1lbm8gY2lucXVlIHBlcnNvbmUuIiwiRmFpIGNvcGlhcmUgbGEgc3Rlc3NhIHBvc2EgZGkge1R9IGFkIGFsbWVubyBhbHRyZSB0cmUgcGVyc29uZSBuZWxsYSBzdGVzc2EgZm90by4iLCJGYWkgcHJvcG9ycmUgYSB7VH0gdW4gYnJpbmRpc2kgYWwgcXVhbGUgcmlzcG9uZGFubyBhbG1lbm8gY2lucXVlIHBlcnNvbmUuIiwiRmFpIGFwcmlyZSB1biBwaWNjb2xvIHByb2Nlc3NvIHBlciBmaW50YSBjb250cm8ge1R9LCBjb24gdW4nYWNjdXNhIGFzc3VyZGEgZSBhbG1lbm8gdW4gZGlmZW5zb3JlLiIsIkNvbnZpbmNpIHtUfSBhIHRyYWR1cnJlIGluIHVuIGRpYWxldHRvIG5vbiBzdW8gdW5hIGZyYXNlIGRldHRhIGRhIHRlLCBkYXZhbnRpIGFkIGFsbWVubyBkdWUgcGVyc29uZS4iXV19fQ=='),c=>c.charCodeAt(0))));
+
+/* ───────── regole: fermate e punti ───────── */
+const L=['Alba','Ombra'], PTS=[2,3,3,4,5], MIN=4;
+const COL=['#ffb15c','#8db8ff','#f58fa8','#9fe0b0','#ffd23f','#c9a8ff','#ff8b6b','#7fd8dc','#e6cfa0','#b9d36c','#f2a7e0','#a7b7c9','#ffa3a3','#d0f0ff'];
+const ST=[
+ {n:'Ponte Telefono',k:'call',h:'Il Capotreno chiama ciascuno di voi: Linea segreta e primo indizio.'},
+ {n:'Brindisi Centrale',k:'toast',h:'Ognuno ha un compagno di brindisi. Parlatevi, promettete, poi scegliete in segreto.'},
+ {n:'Bivio Due Porte',k:'door',x:3,h:'Scegli una porta. Vince chi finisce nella porta meno affollata.'},
+ {n:'Linea Disturbata',k:'call',h:'Seconda telefonata, secondo indizio.'},
+ {n:'Dito Puntato Scalo',k:'point',h:'Indica chi, secondo te, è dell’altra Linea.'},
+ {n:'Voltafaccia',k:'turn',h:'Due passeggeri, uno per Linea, cambiano squadra. Solo loro lo sanno.'},
+ {n:'Brindisi Marittima',k:'toast',h:'Nuovo compagno di brindisi. Stavolta ti fidi?'},
+ {n:'Asta Superiore',k:'bid',h:'Offri punti per una verità. Vince l’offerta più alta che nessun altro ha fatto.'},
+ {n:'Galleria Muta',k:'call',h:'Terzo e ultimo indizio.'},
+ {n:'Due Porte Alta',k:'door',x:5,h:'Di nuovo due porte, ma la posta è più alta.'},
+ {n:'Sospetto Terme',k:'point',h:'Ultima occasione per puntare il dito prima della fine.'},
+ {n:'Resa dei Conti',k:'final',h:'Dichiara la Linea di tutti. Le missioni sono chiuse.'}];
+
+/* ───────── registro eventi: ogni telefono scrive solo il proprio ───────── */
+let room=null, me=null, tv=false, demo=false, logs={}, evs=[], skew=0;
+const clock=()=>Date.now()+skew;
+const GAMEK=new Set(['start','pause','resume','next','ans','claim','ver','jury','swap','catch','catchr','pick','ack','note','nt']);
+function rebuild(){
+  let g=1;for(const p in logs)for(const e of logs[p])if(e.k==='new'&&e.g>g)g=e.g;
+  for(const p in logs)logs[p]=logs[p].filter(e=>!GAMEK.has(e.k)||e.g>=g);
+  evs=Object.keys(logs).flatMap(p=>logs[p].map(e=>({...e,p}))).sort((a,b)=>a.t-b.t||(a.i<b.i?-1:1));
+  evs.g=g;
+}
+let tvId=null;
+function save(){if(room&&!demo){store.set('n2359:'+room,{me:tv?store.get('n2359:'+room)?.me??null:me,logs});store.set('n2359:last',room)}}
+function emit(p,k,d={}){(logs[p]??=[]).push({i:uid(7),t:clock(),g:evs.g||1,k,...d});rebuild();save();if(!demo)net.push(p);render()}
+function merge(p,list){
+  const have=new Set((logs[p]||[]).map(e=>e.i));let n=0;
+  for(const e of list)if(e&&e.i&&e.k&&typeof e.t==='number'&&!have.has(e.i)&&!(GAMEK.has(e.k)&&e.g<(evs.g||1))){(logs[p]??=[]).push(e);n++}
+  if(n){rebuild();save();render()}
+}
+
+/* ───────── motore: stato = funzione pura di eventi + ora ───────── */
+function compute(now,inner){
+  const E=evs.filter(e=>e.t<=now), s={now,g:evs.g||1,pl:{},adm:new Set,phase:'lobby',pts:{},led:[],feed:[],S:[],close:[],ans:[],mis:{},todo:[],calls:{},bot:null,tg:{},sent:new Set};
+  let ci=0;
+  for(const e of E){
+    if(e.k==='join'){const o=s.pl[e.p];s.pl[e.p]={n:String(e.n).slice(0,12),h:e.h,c:o?o.c:COL[ci++%COL.length]}}
+    if(e.k==='admin')s.adm.add(e.p);
+    if(e.k==='co'&&s.adm.has(e.p))s.adm.add(e.x);
+    if(e.k==='bot'&&s.adm.has(e.p))s.bot=e.tok?{tok:e.tok,un:e.un}:null;
+    if(e.k==='tg')s.tg[e.p]=e.c;
+    if(e.k==='nt'&&e.g===s.g)s.sent.add(e.x);
+    if(e.k==='kick'&&s.adm.has(e.p))s.pl[e.x]&&(s.pl[e.x].out=e.g);
+  }
+  const G=E.filter(e=>e.g===s.g&&GAMEK.has(e.k)), st=G.find(e=>e.k==='start'&&s.adm.has(e.p));
+  if(!st)return s;
+  const R=st.r.filter(p=>s.pl[p]), n=R.length;s.st=st;s.R=R;if(n<MIN)return s;
+  s.phase='play';R.forEach(p=>s.pts[p]=0);
+  const nm=p=>s.pl[p]?.n||'?', isR=new Set(R);
+  const add=(t,p,d,why)=>{s.pts[p]+=d;s.led.push({t,p,d,why})}, news=(t,x)=>s.feed.push({t,x});
+  /* orario */
+  const S=s.S, int=st.int;let due=st.t+Math.min(int,st.first||60000),rem=0;s.paused=false;
+  const adv=t=>{while(S.length<13&&!s.paused&&due<=t){S.push(due);due+=int}};
+  for(const c of G)if(s.adm.has(c.p)){
+    if(!['pause','resume','next'].includes(c.k))continue;adv(c.t);
+    if(c.k==='pause'&&!s.paused){s.paused=true;rem=due-c.t}
+    if(c.k==='resume'&&s.paused){s.paused=false;due=c.t+rem}
+    if(c.k==='next'&&c.s===S.length&&S.length<13){S.push(c.t);due=c.t+int;s.paused=false}
+  }
+  adv(now);s.due=s.paused?null:due;
+  const win=Math.min(8*60000,int*.75), VT=Math.max(int,45000);
+  for(let k=0;k<12;k++){
+    s.ans[k]={};if(S[k]==null)continue;
+    const end=k===11?(S[12]??Infinity):Math.min(S[k]+win,S[k+1]??Infinity);let last=0;
+    for(const e of G)if(e.k==='ans'&&e.s===k&&isR.has(e.p)&&e.t>=S[k]&&e.t<=end&&!(e.p in s.ans[k])){s.ans[k][e.p]=e.v;last=e.t}
+    s.close[k]=Object.keys(s.ans[k]).length===n?last:end;
+  }
+  if(S[11]!=null&&s.close[11]<=now){S[12]=s.close[11];s.phase='end';s.endT=s.close[11]}
+  s.cur=Math.min(S.length,12)-1;
+  s.open=s.cur>=0&&s.phase==='play'&&!['call','turn'].includes(ST[s.cur].k)&&s.close[s.cur]>now?s.cur:-1;
+  /* Linee */
+  const seed=st.seed, ord=shuf([...R].sort(),seed+'ord'), flip=rng(seed+'f')(2), f0={}, f1={};
+  ord.forEach((p,i)=>f0[p]=f1[p]=(i+flip)%2);
+  s.sw=[0,1].map(f=>{const a=ord.filter(p=>f0[p]===f);return a[rng(seed+'sw'+f)(a.length)]});
+  s.sw.forEach(p=>f1[p]=1-f0[p]);
+  const at=t=>S[5]!=null&&t>=S[5]?f1:f0;s.f=at(now);s.f0=f0;s.f1=f1;
+  /* telefonate */
+  const clue=(p,c)=>{
+    const o=shuf(R.filter(x=>x!==p),seed+p+'c'+c), F=c===2?f1:f0, lie=rng(seed+p+'lie')(3)===c, mine=F[p];
+    if(c===0){let same=F[o[0]]===F[o[1]];if(lie)same=!same;return `${nm(o[0])} e ${nm(o[1])} viaggiano ${same?'sulla stessa Linea':'su Linee opposte'}.`}
+    if(c===1){let k=o.slice(0,3).filter(x=>F[x]===mine).length;if(lie)k=(k+1+rng(seed+p+'k')(3))%4;return `Tra ${nm(o[0])}, ${nm(o[1])} e ${nm(o[2])}, ${['nessuno viaggia','una sola persona viaggia','due persone viaggiano','tutti viaggiano'][k]} sulla tua Linea.`}
+    let y=F[o[0]]===mine;if(lie)y=!y;return `${nm(o[0])} ${y?'è':'non è'} sulla tua Linea.`};
+  s.callText=(p,k)=>k===0?`Benvenuto a bordo. Viaggi sulla Linea ${L[f0[p]]}. Non dirlo a nessuno, oppure dillo a tutti e fai in modo che non ti credano. Ecco il primo indizio. ${clue(p,0)}`
+    :k===3?`Sono di nuovo io, la linea è disturbata. Secondo indizio. ${clue(p,1)} Ricorda: su tre indizi, uno è falso.`
+    :k===5?(s.sw.includes(p)?`Ascolta senza fare facce. Da questo momento viaggi sulla Linea ${L[f1[p]]}. I tuoi punti vengono con te. Nessun altro sa che sei tu.`:`Tu resti sulla Linea ${L[f1[p]]}. Ma due passeggeri, uno per parte, hanno appena cambiato Linea. Annuisci e fai finta che ti abbia detto qualcosa di importante.`)
+    :`Ultimo indizio, e tiene conto dei cambi di Linea. ${clue(p,2)} Dei tre che ti ho dato, uno era falso. Buona fortuna.`;
+  for(const k of [0,3,5,8])if(S[k]!=null)s.calls[k]=new Set(G.filter(e=>e.k==='ack'&&e.s===k).map(e=>e.p));
+  /* missioni */
+  const D=DECK[st.deck]||DECK.prova, W=shuf(D.w,seed+'w'), T4=D.d.map((a,j)=>shuf(a,seed+'d'+j)), lim=S[11]??Infinity, cap=s.endT??Infinity;
+  const gen=(i,j,a)=>{const q=k=>ord[(i+1+((j+k)%(n-1)))%n],t=q(a*2),u=q(a*2+1),x=i+a*n;
+    const raw=j===0?`Fai dire a {T} la parola «${W[x%W.length]}», senza pronunciarla tu.`:T4[j-1][x%T4[j-1].length];
+    return {j,T:t,pts:PTS[j],txt:raw.replaceAll('{T}',nm(t)).replaceAll('{U}',nm(u)),st:'open'}};
+  ord.forEach((p,i)=>s.mis[p]=PTS.map((_,j)=>gen(i,j,0)));
+  s.swapped=new Set;s.catches=[];
+  const claims=[];
+  for(const e of G){
+    if(!isR.has(e.p)||e.t>=lim)continue;
+    if(e.k==='swap'&&!s.swapped.has(e.p)&&s.mis[e.p][e.m]?.st==='open'){s.swapped.add(e.p);s.mis[e.p][e.m]=gen(ord.indexOf(e.p),e.m,1);add(e.t,e.p,-1,'Missione cambiata')}
+    if(e.k==='claim'&&s.mis[e.p][e.m]?.st==='open'){const m=s.mis[e.p][e.m];m.st='wait';m.t=e.t;m.p=e.p;m.key=e.p+':'+e.m;claims.push(m)}
+    if(e.k==='catch'&&isR.has(e.x)&&e.x!==e.p&&s.catches.filter(c=>c.p===e.p).length<4)s.catches.push({i:e.i,t:e.t,p:e.p,x:e.x,txt:e.txt});
+    if(e.k==='catchr'){const c=s.catches.find(c=>c.i===e.c&&c.x===e.p&&c.r==null);if(c&&e.t<=c.t+VT){
+      const m=e.m>=0&&s.mis[e.p][e.m];
+      if(m&&m.st==='open'){c.r=1;m.st='burn';m.by=c.p;add(e.t,c.p,3,'Hai colto sul fatto '+nm(c.x));news(e.t,`${nm(c.p)} coglie sul fatto ${nm(c.x)}: missione bruciata.`)}
+      else{c.r=0;add(e.t,c.p,-1,'Accusa negata da '+nm(c.x));news(e.t,`${nm(c.p)} accusa ${nm(c.x)}, che nega tutto.`)}}}
+  }
+  for(const c of s.catches)if(c.r==null&&c.t+VT>now&&now<lim)s.todo.push({p:c.x,type:'catch',at:c.t,c,until:c.t+VT});
+  for(const m of claims){
+    const w=m.T, dl=Math.min(m.t+VT,cap), v=G.find(e=>e.k==='ver'&&e.c===m.key&&e.p===w&&e.t<=dl&&e.t>=m.t);
+    const pay=(t,x)=>{m.st='ok';add(t,m.p,m.pts,'Missione riuscita');news(t,x)};
+    if(!v){if(dl<=now){m.auto=1;pay(dl,`${nm(m.p)} incassa una missione da ${m.pts}.`)}else s.todo.push({p:w,type:'ver',at:m.t,m,until:dl});continue}
+    if(v.ok){add(v.t,w,1,'Hai confermato '+nm(m.p));pay(v.t,`${nm(m.p)} incassa una missione da ${m.pts}. ${nm(w)} conferma.`);continue}
+    const J=shuf(R.filter(x=>x!==w&&x!==m.p),seed+m.key).slice(0,3), jd=Math.min(v.t+VT,cap), V={};
+    for(const e of G)if(e.k==='jury'&&e.c===m.key&&J.includes(e.p)&&!(e.p in V)&&e.t<=jd&&e.t>=v.t)V[e.p]=e;
+    const vs=Object.values(V), done=vs.length===J.length?Math.max(...vs.map(e=>e.t)):jd;
+    m.jury=J;news(v.t,`${nm(w)} smentisce ${nm(m.p)}. Decidono ${J.map(nm).join(', ')}.`);
+    if(done>now){m.st='jury';J.forEach(p=>p in V||s.todo.push({p,type:'jury',at:v.t,m,until:jd}));continue}
+    const y=vs.filter(e=>e.ok).length;
+    if(y*2>=vs.length){add(done,w,-2,'La giuria ha creduto a '+nm(m.p));pay(done,`La giuria crede a ${nm(m.p)}, che incassa ${m.pts} punti.`)}
+    else{m.st='no';add(done,m.p,-2,'La giuria non ti ha creduto');add(done,w,1,'La giuria ti ha creduto');news(done,`La giuria non crede a ${nm(m.p)}. Missione persa.`)}
+  }
+  /* fermate a scelta */
+  s.pair={};
+  ST.forEach((x,k)=>{
+    if(S[k]==null)return;const A=s.ans[k], c=s.close[k], F=at(S[k]);
+    if(x.k==='toast'){
+      const o=shuf(R,seed+'t'+k);
+      for(let i=0;i<o.length;i+=2){const a=o[i],b=o[i+1];s.pair[k+a]=b||0;if(b)s.pair[k+b]=a;
+        if(c>now)continue;const va=A[a],vb=b?A[b]:rng(seed+'bot'+k)(2),bn=b?nm(b):'il Capotreno',w='Brindisi con ';
+        const one=(p,mine,oth,on)=>mine==null?0:oth==null?add(c,p,2,w+on+' (assente)'):mine===1&&oth===1?add(c,p,3,w+on):mine===0&&oth===1?add(c,p,5,'Hai tradito '+on):mine===1?add(c,p,-1,on+' ti ha tradito'):add(c,p,0,'Doppio tradimento con '+on);
+        one(a,va,vb,bn);if(b)one(b,vb,va,nm(a));
+        if(va===0&&vb===1)news(c,`${nm(a)} tradisce ${bn} al brindisi.`);if(vb===0&&va===1)news(c,`${b?nm(b):'Il Capotreno'} tradisce ${nm(a)} al brindisi.`);
+        if(va===0&&vb===0)news(c,`${nm(a)} e ${bn} si tradiscono a vicenda.`)}
+    }
+    if(c>now||x.k==='call'||x.k==='turn')return;
+    if(x.k==='door'){const N=[0,1].map(d=>R.filter(p=>A[p]===d)),mn=N[0].length===N[1].length?-1:N[0].length<N[1].length?0:1;
+      if(mn<0)R.forEach(p=>p in A&&add(c,p,1,'Porte in parità'));else N[mn].forEach(p=>add(c,p,x.x,'Porta giusta'));
+      news(c,`Porta d’oro ${N[0].length}, porta d’argento ${N[1].length}. ${mn<0?'Parità.':'Vince la porta '+['d’oro','d’argento'][mn]+'.'}`)}
+    if(x.k==='point'){const C={};R.forEach(p=>{const v=A[p];if(!isR.has(v)||v===p)return;C[v]=(C[v]||0)+1;add(c,p,F[v]!==F[p]?2:0,F[v]!==F[p]?`Giusto: ${nm(v)} era dell’altra Linea`:`Sbagliato: ${nm(v)} era della tua Linea`)});
+      const mx=Math.max(0,...Object.values(C)),top=Object.keys(C).filter(p=>C[p]===mx);
+      if(top.length===1&&mx>1){add(c,top[0],-2,'Sei il più sospettato');news(c,`Il dito punta su ${nm(top[0])}: ${mx} voti.`)}else news(c,'I sospetti si dividono, nessuno paga.')}
+    if(x.k==='bid'){const C={};R.forEach(p=>{const v=A[p]|0;if(v>0&&v<=6)(C[v]??=[]).push(p)});const b=Object.keys(C).map(Number).filter(v=>C[v].length===1).sort((a,b)=>b-a)[0];
+      if(b){const p=C[b][0];s.bidder=p;add(c,p,-b,'Verità comprata all’asta');news(c,`${nm(p)} compra una verità per ${b} punti.`);
+        const q=G.find(e=>e.k==='pick'&&e.p===p&&isR.has(e.x)&&e.x!==p);if(q)s.truth={x:q.x,f:f1[q.x]};else if(s.phase==='play')s.todo.push({p,type:'pick',at:c,until:null})}
+      else news(c,'All’asta nessuna offerta unica: la verità resta sul treno.')}
+    if(x.k==='final'&&s.phase==='end'){s.right={};s.fool={};R.forEach(p=>s.fool[p]=0);
+      R.forEach(p=>{const v=A[p]||{};let ok=0,no=0;R.forEach(q=>{if(q===p||(v[q]!==0&&v[q]!==1))return;v[q]===f1[q]?ok++:(no++,s.fool[q]++)});s.right[p]=ok;if(ok+no)add(c,p,ok-no,`Resa dei conti: ${ok} giuste, ${no} sbagliate`)});
+      R.forEach(p=>s.fool[p]&&add(c,p,s.fool[p],`${s.fool[p]} ${s.fool[p]===1?'persona ingannata':'persone ingannate'}`))}
+  });
+  if(S[5]!=null)news(S[5],'Voltafaccia: due passeggeri hanno cambiato Linea.');
+  S.forEach((t,k)=>k<12&&news(t-1,`Fermata ${k+1}: ${ST[k].n}.`));
+  s.feed=s.feed.map((x,i)=>({...x,i})).sort((a,b)=>b.t-a.t||b.i-a.i);s.led.sort((a,b)=>b.t-a.t);
+  s.avg=[0,1].map(f=>{const a=R.filter(p=>s.f[p]===f);return a.reduce((x,p)=>x+s.pts[p],0)/Math.max(1,a.length)});
+  s.rank=[...R].sort((a,b)=>s.pts[b]-s.pts[a]||nm(a).localeCompare(nm(b)));
+  if(!inner&&s.cur>=3&&s.phase==='play'){const z=compute(S[s.cur],true).avg;s.lead=Math.abs(z[0]-z[1])<.3?2:z[0]>z[1]?0:1}
+  if(s.phase==='end'){const top=f=>Math.max(...R.filter(p=>f1[p]===f).map(p=>s.pts[p]));
+    s.house=s.avg[0]!==s.avg[1]?(s.avg[0]>s.avg[1]?0:1):top(0)>=top(1)?0:1;
+    const mx=top(s.house);s.champ=s.rank.filter(p=>f1[p]===s.house&&s.pts[p]===mx)}
+  return s;
+}
+
+/* ───────── rete: MQTT su WebSocket verso relay pubblici, contenuto cifrato ───────── */
+const net={
+  URL:['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt'],
+  B:[],key:null,base:'',
+  on(){return this.B.some(b=>b.up)},
+  async open(code){
+    this.shut();const te=new TextEncoder(),raw=await crypto.subtle.importKey('raw',te.encode(code),'PBKDF2',false,['deriveKey']);
+    this.key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:te.encode('notturno2359'),iterations:60000,hash:'SHA-256'},raw,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+    const h=new Uint8Array(await crypto.subtle.digest('SHA-256',te.encode('topic'+code)));
+    this.base='notturno2359/'+Array.from(h.slice(0,10),x=>x.toString(16).padStart(2,'0')).join('')+'/';
+    this.B=(window.N_RELAYS||this.URL).map(u=>({u,up:false,seen:{},wait:1500}));this.B.forEach(b=>this.dial(b));
+    clearInterval(this.iv);this.iv=setInterval(()=>this.B.forEach(b=>{if(!b.up)return;if(Date.now()-b.rx>50000){b.ws.close();return}b.ws.send(new Uint8Array([0xC0,0]));this.heal(b)}),20000);
+  },
+  shut(){clearInterval(this.iv);this.B.forEach(b=>{b.dead=1;try{b.ws.close()}catch{}});this.B=[]},
+  str(t){const b=new TextEncoder().encode(t);return [b.length>>8,b.length&255,...b]},
+  pk(h,body){let n=body.length;const l=[];do{let d=n%128;n=n>>7;l.push(n?d|128:d)}while(n);const o=new Uint8Array(1+l.length+body.length);o[0]=h;o.set(l,1);o.set(body,1+l.length);return o},
+  dial(b){
+    if(b.dead)return;let ws;try{ws=new WebSocket(b.u,'mqtt')}catch{return}
+    b.ws=ws;ws.binaryType='arraybuffer';b.rx=Date.now();b.buf=new Uint8Array(0);
+    const to=setTimeout(()=>{if(!b.up)ws.close()},12000);
+    ws.onopen=()=>ws.send(this.pk(0x10,[...this.str('MQTT'),4,2,0,60,...this.str('n2359'+uid(14))]));
+    ws.onclose=()=>{clearTimeout(to);if(b.ws!==ws)return;const was=b.up;b.up=false;if(was)render();if(!b.dead)setTimeout(()=>this.dial(b),b.wait=Math.min(30000,b.wait*1.6))};
+    ws.onmessage=async e=>{
+      b.rx=Date.now();const inb=new Uint8Array(e.data),j=new Uint8Array(b.buf.length+inb.length);j.set(b.buf);j.set(inb,b.buf.length);b.buf=j;
+      for(;;){const x=b.buf;if(x.length<2)return;let i=1,n=0,m=1,d;do{if(i>=x.length)return;d=x[i++];n+=(d&127)*m;m*=128}while(d&128);if(x.length<i+n)return;
+        const h=x[0],body=x.slice(i,i+n);b.buf=x.slice(i+n);
+        if(h===0x20){if(body[1]===0){b.up=true;tg.fresh=Date.now();b.wait=1500;b.seen={};ws.send(this.pk(0x82,[0,1,...this.str(this.base+'+'),0]));render();setTimeout(()=>this.heal(b,true),2500)}else ws.close()}
+        else if(h>>4===3){const tl=body[0]<<8|body[1],p=new TextDecoder().decode(body.slice(2,2+tl)).slice(this.base.length);this.got(b,p,body.slice(2+tl))}}
+    };
+  },
+  async got(b,p,data){try{const t=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(0,12)},this.key,data.slice(12)),l=JSON.parse(new TextDecoder().decode(t));
+    if(!/^[a-z0-9]{8}$/.test(p)||!Array.isArray(l))return;b.seen[p]=new Set(l.map(e=>e.i));merge(p,l);this.synced=true}catch{}},
+  async send(b,p){if(!b.up||!logs[p]?.length)return;const l=logs[p],iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},this.key,new TextEncoder().encode(JSON.stringify(l))));
+    if(!b.up)return;const t=this.str(this.base+p),o=new Uint8Array(t.length+12+c.length);o.set(t);o.set(iv,t.length);o.set(c,t.length+12);try{b.ws.send(this.pk(0x31,o));b.seen[p]=new Set(l.map(e=>e.i))}catch{}},
+  push(p){this.B.forEach(b=>this.send(b,p))},
+  /* se un relay ha perso qualcosa che questo telefono ricorda, glielo restituisce */
+  heal(b,first){for(const p in logs){const lack=()=>logs[p]?.some(e=>!b.seen[p]?.has(e.i));if(lack())setTimeout(()=>lack()&&this.send(b,p),p===me?0:1000+Math.random()*(first?4000:9000))}},
+  wake(){this.B.forEach(b=>{if(b.up&&Date.now()-b.rx>25000)b.ws.close();else if(!b.up&&b.ws?.readyState===3){b.wait=1500;this.dial(b)}})}
+};
+
+/* ───────── avvisi Telegram: arrivano anche a telefono bloccato o pagina chiusa ─────────
+   Li spedisce una sola delle pagine aperte (prima il tabellone, poi i telefoni a turno) e solo a chi non ha già reagito. */
+const tg={
+  api(tok,m,d){return fetch((window.N_TG||'https://api.telegram.org')+'/bot'+tok+'/'+m,{method:'POST',body:new URLSearchParams(d||{})}).then(x=>x.json())},
+  async say(p,text,label='Apri il gioco'){
+    const d={chat_id:s.tg[p],text,protect_content:'true',reply_markup:JSON.stringify({inline_keyboard:[[{text:label,url:link(p)}]]})};
+    for(let i=0;i<3;i++){try{const x=await this.api(s.bot.tok,'sendMessage',d);if(x.ok)return true;if(x.error_code!==429)return false;await new Promise(z=>setTimeout(z,1000*(x.parameters?.retry_after||2)))}catch{await new Promise(z=>setTimeout(z,2500))}}
+    return false},
+  /* dopo che la persona ha premuto Avvia nel bot, cerca il suo messaggio */
+  async find(){
+    if(this.busy||demo||tv||!me||!s.bot||s.tg[me]||!store.get('n2359:tg'+me))return;this.busy=1;
+    try{const x=await this.api(s.bot.tok,'getUpdates',{offset:-90,limit:90,timeout:0}),u=x.ok&&x.result.findLast(u=>u.message?.text==='/start '+me);
+      if(u&&!s.tg[me]){emit(me,'tg',{c:u.message.chat.id});store.del('n2359:tg'+me);this.say(me,`${s.pl[me].n}, sei a bordo. Il Capotreno ti cercherà qui quando il gioco è chiuso.\n\nQuesto pulsante ti riporta sempre nella tua partita: non inoltrarlo.`,'Rientra in partita');toast('Telegram collegato')}}catch{}
+    setTimeout(()=>this.busy=0,3000)},
+  list(){
+    if(!s.R)return [];const o=[],k=s.cur;
+    if(s.phase==='end')return [{key:'end',t:s.endT-7000,who:s.R,txt:'Il Notturno 2359 è arrivato. Apri il gioco e scopri chi ha vinto.'}];
+    if(k>=0){const t=s.S[k];
+      if(s.calls[k]){const who=s.R.filter(p=>!s.calls[k].has(p));o.push({key:'c'+k,t,who,txt:'Il Capotreno ti sta chiamando. Rispondi, e copri lo schermo.'});if(s.st.int>=240000)o.push({key:'r'+k,t:t+80000,who,txt:'Chiamata senza risposta. Il Capotreno riprova: apri il gioco e squillerà di nuovo.'})}
+      else if(s.open===k){const who=s.R.filter(p=>!(p in s.ans[k])),e=k===11?s.due:s.close[k];o.push({key:'o'+k,t,who,txt:`Fermata ${ST[k].n}. ${ST[k].h}`});if(e&&e-t>200000)o.push({key:'l'+k,t:e-68000,who,txt:`${ST[k].n}: manca un minuto e non hai ancora scelto.`})}}
+    for(const x of s.todo){const n=p=>s.pl[p]?.n;o.push({key:x.type+(x.m?.key||x.c?.i||'')+x.p,t:x.at,who:[x.p],txt:x.type==='ver'?`${n(x.m.p)} ti chiama a testimone.`:x.type==='jury'?'Sei nella giuria: serve il tuo voto.':x.type==='catch'?`${n(x.c.p)} ti accusa. Come rispondi?`:'Hai vinto l’asta: scegli di chi scoprire la Linea.'})}
+    return o},
+  tick(){
+    const id=tv?tvId:me,now=clock(),real=Date.now();if(real-(this.last||real)>90000)this.fresh=real;this.last=real;
+    if(demo||!id||!s.bot||!net.on()||real-(this.fresh||0)<6000)return;
+    const slot=tv?0:1+(s.R?.indexOf(me)??0);
+    for(const n of this.list()){if(s.sent.has(n.key)||now<n.t+8000+slot*1500||now>n.t+600000)continue;const w=n.who.filter(p=>s.tg[p]);if(!w.length)continue;emit(id,'nt',{x:n.key});w.forEach(p=>this.say(p,n.txt))}}
+};
+
+/* ───────── QR (byte, correzione M, versioni 1-10) ───────── */
+function qr(text){
+  const d=new TextEncoder().encode(text),EC=[10,16,26,18,24,16,18,22,22,26],NB=[1,1,1,2,2,4,4,4,5,5],TOT=[26,44,70,100,134,172,196,242,292,346],AL=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50]];
+  let v=1;for(;v<=10;v++)if(d.length+(v>9?3:2)<=TOT[v-1]-EC[v-1]*NB[v-1])break;if(v>10)return '';
+  const ec=EC[v-1],nb=NB[v-1],cap=TOT[v-1]-ec*nb,bits=[],put=(x,n)=>{for(let i=n-1;i>=0;i--)bits.push(x>>i&1)};
+  put(4,4);put(d.length,v>9?16:8);d.forEach(x=>put(x,8));put(0,Math.min(4,cap*8-bits.length));while(bits.length%8)bits.push(0);
+  const cw=[];for(let i=0;i<bits.length;i+=8)cw.push(parseInt(bits.slice(i,i+8).join(''),2));for(let p=0xEC;cw.length<cap;p^=0xEC^0x11)cw.push(p);
+  const mul=(x,y)=>{let z=0;for(let i=7;i>=0;i--){z=z<<1^(z>>>7)*0x11D;z^=(y>>>i&1)*x}return z};
+  const gen=Array(ec).fill(0);gen[ec-1]=1;let r=1;for(let i=0;i<ec;i++){for(let j=0;j<ec;j++){gen[j]=mul(gen[j],r);if(j+1<ec)gen[j]^=gen[j+1]}r=mul(r,2)}
+  const sh=Math.floor(cap/nb),lg=cap%nb,bl=[],el=[];let o=0;
+  for(let i=0;i<nb;i++){const n=sh+(i>=nb-lg?1:0),b=cw.slice(o,o+n);o+=n;const e=Array(ec).fill(0);for(const x of b){const f=x^e.shift();e.push(0);gen.forEach((c,k)=>e[k]^=mul(c,f))}bl.push(b);el.push(e)}
+  const out=[];for(let i=0;i<=sh;i++)bl.forEach(b=>i<b.length&&out.push(b[i]));for(let i=0;i<ec;i++)el.forEach(e=>out.push(e[i]));
+  const N=v*4+17,M=Array.from({length:N},()=>Array(N).fill(0)),F=Array.from({length:N},()=>Array(N).fill(0)),set=(x,y,b)=>{M[y][x]=b?1:0;F[y][x]=1};
+  for(let i=0;i<N;i++){set(6,i,i%2===0);set(i,6,i%2===0)}
+  for(const [cx,cy] of [[3,3],[N-4,3],[3,N-4]])for(let y=-4;y<=4;y++)for(let x=-4;x<=4;x++){const q=Math.max(Math.abs(x),Math.abs(y)),X=cx+x,Y=cy+y;if(X>=0&&X<N&&Y>=0&&Y<N)set(X,Y,q!==2&&q!==4)}
+  const al=AL[v-1],e=al.length-1;al.forEach((x,i)=>al.forEach((y,j)=>{if((i===0&&j===0)||(i===0&&j===e)||(i===e&&j===0))return;for(let a=-2;a<=2;a++)for(let b=-2;b<=2;b++)set(x+a,y+b,Math.max(Math.abs(a),Math.abs(b))!==1)}));
+  const fmt=m=>{let q=m;for(let i=0;i<10;i++)q=q<<1^(q>>>9)*0x537;const b=(m<<10|q)^0x5412,g=i=>b>>>i&1;for(let i=0;i<=5;i++)set(8,i,g(i));set(8,7,g(6));set(8,8,g(7));set(7,8,g(8));for(let i=9;i<15;i++)set(14-i,8,g(i));for(let i=0;i<8;i++)set(N-1-i,8,g(i));for(let i=8;i<15;i++)set(8,N-15+i,g(i));set(8,N-8,1)};
+  fmt(0);if(v>=7){let q=v;for(let i=0;i<12;i++)q=q<<1^(q>>>11)*0x1F25;const b=v<<12|q;for(let i=0;i<18;i++){const a=N-11+i%3,c=Math.floor(i/3);set(a,c,b>>>i&1);set(c,a,b>>>i&1)}}
+  let k=0;for(let R=N-1;R>=1;R-=2){if(R===6)R=5;for(let V=0;V<N;V++)for(let j=0;j<2;j++){const x=R-j,y=(R+1&2)===0?N-1-V:V;if(!F[y][x]&&k<out.length*8){M[y][x]=out[k>>3]>>>7-(k&7)&1;k++}}}
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(!F[y][x]&&(x+y)%2===0)M[y][x]^=1;
+  let p='';M.forEach((row,y)=>row.forEach((c,x)=>c&&(p+=`M${x+3} ${y+3}h1v1h-1z`)));
+  return `<svg viewBox="0 0 ${N+6} ${N+6}" shape-rendering="crispEdges" role="img" aria-label="QR code per entrare in partita"><path fill="#fff" d="M0 0h${N+6}v${N+6}H0z"/><path d="${p}"/></svg>`;
+}
+
+/* ───────── suoni ───────── */
+let AC;const wakeAudio=()=>{try{AC??=new (window.AudioContext||window.webkitAudioContext)();AC.resume()}catch{}};
+const tone=(f,t,d,v=.25,ty='sine')=>{if(!AC||AC.state!=='running')return;const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+t;o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v,s+.02);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g).connect(AC.destination);o.start(s);o.stop(s+d)};
+const chime=()=>{[659,523,392].forEach((f,i)=>tone(f,i*.45,1.6));navigator.vibrate?.([200,100,200])};
+let ringIv;const ring=on=>{clearInterval(ringIv);ringIv=0;if(on){const r=()=>{for(let i=0;i<8;i++)tone(i%2?480:440,i*.09,.12,.12,'triangle');navigator.vibrate?.([500,200])};r();ringIv=setInterval(r,2200)}};
+
+/* ───────── interfaccia ───────── */
+const ui={tab:'go',mis:-1,house:false,d:{name:'',pin:'',guess:'',deck:'prova',dur:'180'},resa:null,call:null,modal:null,seen:-2,pinOk:0};
+let s=compute(0), flaps={}, last={app:null,ov:null}, screenKey='';
+const preview=location.protocol==='file:'||/claude/i.test(location.hostname)||!!window.claude;
+const link=x=>location.href.split('#')[0]+'#'+room+(x?'-'+x:'');
+const nm=p=>esc(s.pl[p]?.n||'?'), av=p=>`<span class="av" style="background:${s.pl[p]?.c}">${nm(p).replace(/&#\d+;/g,'•').slice(0,1).toUpperCase()}</span>`;
+const others=()=>s.R.filter(p=>p!==me), playing=()=>s.R?.includes(me);
+const btn=(a,l,v='',c='',x='')=>`<button data-a="${a}" data-v="${esc(v)}" class="${c}" ${x}>${l}</button>`;
+const until=t=>t==null||t===Infinity?'':`<span data-u="${t}">${mmss(t-clock())}</span>`;
+const toast=t=>{$('#ts').innerHTML=`<div class="toast">${esc(t)}</div>`;clearTimeout(toast.t);toast.t=setTimeout(()=>$('#ts').innerHTML='',4200)};
+
+const RULES=()=>`<div class="rules"><div><h2>Come si gioca</h2><dl>
+<div><dt>La storia</dt><dd>Ogni 31 dicembre il Notturno 2359 arriva alla stazione Mezzanotte. Stanotte a bordo ci sono due equipaggi segreti: la Linea Alba vuole arrivare, la Linea Ombra vuole fermare il treno alle 23:59 e tenersi l’anno vecchio.</dd></div>
+<div><dt>La tua squadra</dt><dd>Sai su quale Linea viaggi, ma non chi è con te. Puoi dirlo, tacerlo o mentire. A metà viaggio due persone cambiano Linea in segreto.</dd></div>
+<div><dt>Cinque missioni</dt><dd>Valgono 2, 3, 3, 4 e 5 punti e riguardano gli altri ospiti. Quando ne completi una, la dichiari. Puoi anche dichiararne una che non hai fatto.</dd></div>
+<div><dt>Il testimone</dt><dd>Chi è coinvolto nella missione conferma (+1 per sé) o smentisce. Se smentisce, tre giurati ascoltano le due versioni e votano. Chi perde davanti alla giuria perde 2 punti; il testimone creduto ne guadagna 1.</dd></div>
+<div><dt>Colto sul fatto</dt><dd>Se pensi che qualcuno stia svolgendo una missione, accusalo dall’app. Se ammette, la missione si brucia e tu prendi 3 punti. Se nega, ne perdi 1. Hai quattro accuse.</dd></div>
+<div><dt>Il Capotreno</dt><dd>Ti telefona con tre indizi sulle Linee degli altri. Uno dei tre è sempre falso, e non saprai quale.</dd></div>
+<div><dt>Se chiudi o blocchi il telefono</dt><dd>La partita continua e non perdi nulla. Se hai collegato Telegram ricevi un avviso; le telefonate perse squillano di nuovo quando rientri.</dd></div>
+<div><dt>Come si vince</dt><dd>Vince la Linea con la media punti più alta. Il campione della serata è chi ha più punti dentro la Linea vincente: servono sia la squadra giusta sia un buon punteggio.</dd></div>
+<div><dt>L’unica regola seria</dt><dd>Ogni missione si può rifiutare, e nessuno è tenuto a bere. Le bugie valgono solo dentro il gioco.</dd></div></dl>
+<h2 style="margin-top:36px">Le dodici fermate</h2><ol class="stops">${ST.map(x=>`<li><b>${x.n}</b>${x.h}</li>`).join('')}</ol>
+<p style="margin-top:20px"><b>Brindisi:</b> se brindate entrambi, +3 a testa. Chi tradisce chi brinda prende 5 e l’altro perde 1. Se tradite entrambi, zero. <b>Porte:</b> +3 alla prima tappa, +5 alla seconda. <b>Dito puntato:</b> +2 se indovini, il più votato perde 2. <b>Resa dei conti:</b> +1 per ogni Linea giusta, −1 per ogni errore, +1 per ogni persona che sbaglia la tua.</p></div></div>`;
+
+const WINDOW=`<svg class="win" viewBox="0 0 640 520" role="img" aria-label="Dal finestrino del treno si vede una luna che è un orologio fermo alle 23:59, sopra colline e un paese illuminato"><defs><linearGradient id="sk" x2="0" y2="1"><stop stop-color="#1d1238"/><stop offset="1" stop-color="#b13b56"/></linearGradient><linearGradient id="mo" x2="1" y2="1"><stop stop-color="#fff6d8"/><stop offset="1" stop-color="#f2c879"/></linearGradient></defs>
+<path fill="url(#sk)" d="M0 0h640v520H0z"/>${Array.from({length:46},(_,i)=>`<circle cx="${(i*i*37+i*113)%640}" cy="${(i*i*23+i*59)%260}" r="${1+i%3*.6}" fill="#fff1d6" opacity="${.4+i%4*.15}"/>`).join('')}
+<circle cx="405" cy="190" r="142" fill="#fff0c8" opacity=".12"/><circle cx="405" cy="190" r="116" fill="url(#mo)"/><path d="M405 74a116 116 0 0 1 0 232 150 150 0 0 0 0-232z" fill="#d99a55" opacity=".35"/>
+<g stroke="#4a0f1f" stroke-linecap="round">${Array.from({length:12},(_,i)=>`<path stroke-width="${i%3?4:9}" d="M405 ${i%3?92:90}v${i%3?9:16}" transform="rotate(${i*30} 405 190)"/>`).join('')}<path stroke-width="10" d="M405 190v-52" transform="rotate(-.5 405 190)"/><path stroke-width="6" d="M405 190v-84" transform="rotate(-6 405 190)"/></g><circle cx="405" cy="190" r="9" fill="#4a0f1f"/>
+<path fill="#7c2a50" d="M0 340q90-80 190-30t190-20 260 10v220H0z"/><path fill="#54193f" d="M0 400q120-70 240-20t220-20 180 20v140H0z"/>
+<g fill="#2f0d2b"><path d="M120 398v-50h34v-22l17-20 17 20v72zM196 398v-34l26-18 26 18v34zM252 398v-46h42v46zM300 398v-28l22-16 22 16v28z"/></g><g fill="#ffd23f"><path d="M130 360h8v12h-8zM166 334h10v14h-10zM166 362h10v12h-10zM216 370h10v12h-10zM262 362h8v10h-8zM278 362h8v10h-8zM318 376h8v12h-8z"/></g>
+<path fill="#2a0b26" d="M0 440q160-50 330-14t310-16v110H0z"/>
+<g class="poles" stroke="#170512" fill="none">${[0,1,2].map(i=>`<path stroke-width="9" d="M${60+i*400} 520V250"/><path stroke-width="6" d="M${32+i*400} 272h56M${38+i*400} 292h44"/><path stroke-width="2" d="M${36+i*400} 270q200 60 400 0M${84+i*400} 290q200 60 400 0"/>`).join('')}</g>
+<path d="M0 0h150L20 520H0z" fill="#fff" opacity=".05"/><path d="M210 0h50L130 520H80z" fill="#fff" opacity=".04"/></svg>`;
+
+function vHome(){const l=store.get('n2359:last');return `<div class="home"><div class="gap"><h1>Notturno 2359</h1><p class="lead">Un treno, dodici fermate, due squadre segrete. Sai da che parte stai, ma non chi è con te.</p>
+<div class="gap" style="max-width:420px">${l&&!preview?btn('open','Rientra nella partita',l):''}${btn('create','Crea la partita','',l&&!preview?'g':'')}${btn('demo','Prova da solo con 9 passeggeri finti','','g')}</div>
+<p class="dim sm">La prova dura circa sette minuti e usa missioni a parte, così non svela nulla.</p></div><div class="pic">${WINDOW}</div></div>${RULES()}`}
+
+function vJoin(){
+  const list=Object.keys(s.pl);
+  return `<div class="app" style="padding-top:28px"><h1>${ui.back?'Bentornato a bordo':'Sali a bordo'}</h1>${net.on()?'':'<p>Collegamento in corso. Se resta così, controlla la connessione del telefono.</p>'}
+  <div class="tk gap">${ui.back?`<label for="who">Chi sei?</label><select id="who" data-d="who"><option value="">Scegli il tuo nome</option>${list.map(p=>`<option value="${p}" ${ui.d.who===p?'selected':''}>${nm(p)}</option>`).join('')}</select>`:`<label for="nome">Il tuo nome, come lo leggeranno tutti</label><input id="nome" data-d="name" maxlength="12" autocomplete="off" value="${esc(ui.d.name)}">`}
+  <label for="codice">${ui.back?'Il tuo codice di 4 cifre':'Inventa un codice di 4 cifre: serve per rientrare da un altro telefono'}</label><input id="codice" data-d="pin" inputmode="numeric" maxlength="4" autocomplete="off" value="${esc(ui.d.pin)}">
+  ${ui.back?btn('relog','Rientra','','d'):btn('join','Timbra il biglietto','','d')}</div>
+  ${list.length?btn('back',ui.back?'È la prima volta che entro':'Sono già iscritto','','g'):''}
+  ${s.phase==='play'&&!ui.back?'<p class="dim">La partita è già partita: puoi iscriverti ora e giocare dalla prossima.</p>':''}</div>`}
+
+const header=()=>`<div class="top"><b>Notturno 2359</b><span class="dot ${demo||net.on()?'on':''}" title="${demo||net.on()?'Collegato':'Non collegato'}"></span>${s.adm.has(me)?btn('modal','Regia','regia','g'):''}${btn('modal','Regole','rules','g')}</div>`;
+
+const tgCard=()=>demo||!s.bot?'':s.tg[me]?`<div class="tk gap"><h3>Telegram collegato</h3><p>Se blocchi il telefono o chiudi la pagina, il Capotreno ti cerca lì. Lo stesso messaggio ha il pulsante per rientrare.</p>${btn('tgtest','Mandami un avviso di prova','','o')}</div>`
+  :`<div class="tk gap"><h3>Ricevi le chiamate anche a telefono bloccato</h3><p>Apri Telegram, premi <b>Avvia</b> e torna qui. Il messaggio che ricevi serve anche per rientrare se chiudi la pagina.</p><a class="lk" data-a="tggo" target="_blank" rel="noopener" href="https://t.me/${esc(s.bot.un)}?start=${esc(me)}">Collega Telegram</a>${store.get('n2359:tg'+me)?'<p class="dim sm">In attesa che tu prema Avvia.</p>':''}</div>`;
+const tgRegia=P=>demo?'':`<details><summary>Avvisi a telefono bloccato</summary><div class="gap">${s.bot?`<p>Bot collegato: <b>@${esc(s.bot.un)}</b>. Durante la partita lasciate il tabellone aperto in primo piano sul computer: è lui che spedisce gli avvisi.</p><p>Collegati: <b>${P.filter(p=>s.tg[p]).map(nm).join(', ')||'nessuno'}</b>.<br>Mancano: <b>${P.filter(p=>!s.tg[p]).map(nm).join(', ')||'nessuno'}</b>.</p>${btn('botoff','Scollega il bot','','o')}`
+  :`<ol style="margin:0;padding-left:22px"><li>In Telegram cerca <b>@BotFather</b> e scrivi <b>/newbot</b>.</li><li>Scegli un nome, per esempio Il Capotreno, poi un nome utente che finisca in <b>bot</b>.</li><li>Copia il codice (token) che ricevi e incollalo qui.</li></ol><label for="token">Token del bot</label><input id="token" data-d="tok" autocomplete="off" spellcheck="false" value="${esc(ui.d.tok||'')}">${btn('boton','Collega il bot','','d')}<p class="sm">Usa un bot nuovo, solo per la festa. Il token viaggia cifrato nella partita, ma chi gioca potrebbe risalirci: finita la serata eliminalo da @BotFather.</p>`}</div></details>`;
+
+function vLobby(){
+  const P=Object.keys(s.pl).filter(p=>s.pl[p].out!==s.g);
+  return `<div class="app">${header()}<div class="tk me">${av(me)}<div><h2>${nm(me)}</h2><span class="dim">Biglietto timbrato</span></div></div>
+  <h2>In attesa della partenza</h2><p>A bordo: ${P.length}. Tenete acceso il volume e leggete le regole mentre aspettate.</p><div class="row">${P.map(p=>`<span class="row" style="gap:6px">${av(p)} ${nm(p)}</span>`).join('')}</div>
+  <div class="tk gap"><h3>Salva il tuo accesso</h3><p>Se chiudi la pagina rientri dallo stesso link. Per sicurezza mandatelo per email: vale solo per te.</p><div class="row">${btn('mail','Mandamelo per email','','d')}${btn('copy','Copia il link',me,'o')}</div></div>
+  ${tgCard()}
+  ${s.adm.has(me)?btn('modal','Apri la regia e parti','regia'):'<p class="dim">Partirà tutto quando gli organizzatori danno il via.</p>'}</div>`}
+
+function vTodo(){
+  return s.todo.filter(t=>t.p===me).map(t=>{const m=t.m;
+    if(t.type==='ver')return `<div class="tk gap"><h3>${nm(m.p)} ti chiama a testimone</h3><p>Dichiara di aver completato questa missione:</p><p><b>${esc(m.txt)}</b></p><div class="row">${btn('ver','È vero (+1)',m.key+'|1','d')}${btn('ver','Smentisco',m.key+'|','o')}</div><p class="dim sm">Senza risposta vale come vera tra ${until(t.until)}.</p></div>`;
+    if(t.type==='jury')return `<div class="tk gap"><h3>Sei nella giuria</h3><p>${nm(m.p)} sostiene di aver fatto questo, ${nm(m.T)} smentisce. Falli parlare entrambi, poi vota.</p><p><b>${esc(m.txt)}</b></p><div class="row">${btn('jury','Credo a '+nm(m.p),m.key+'|1','d')}${btn('jury','Credo a '+nm(m.T),m.key+'|','o')}</div><p class="dim sm">Si chiude tra ${until(t.until)}.</p></div>`;
+    if(t.type==='catch')return `<div class="tk gap"><h3>${nm(t.c.p)} ti accusa</h3><p>«${esc(t.c.txt)}»</p><p>Se ha indovinato, scegli la missione da bruciare. Puoi anche negare: a fine partita però si vede tutto.</p>${s.mis[me].filter(x=>x.st==='open').map(x=>btn('catchr','Beccato: '+esc(x.txt),t.c.i+'|'+x.j,'o','style="font:500 17px/1.35 Barlow,sans-serif;text-align:left"')).join('')}${btn('catchr','Nego',t.c.i+'|-1','d')}</div>`;
+    return `<div class="tk gap"><h3>Hai vinto l’asta</h3><p>Di chi vuoi conoscere la vera Linea?</p><div class="pick">${others().map(p=>btn('pick',nm(p),p,'d')).join('')}</div></div>`}).join('')}
+
+function vStop(){
+  const k=s.open, x=ST[k];
+  if(k<0){const nx=s.S.length;return `<div class="now"><h2>${s.cur<0?'In partenza':'Prossima: '+ST[Math.min(nx,11)].n}</h2><p>${s.cur<0?'Tra poco il telefono squilla. Portalo all’orecchio e non far leggere lo schermo.':'Nel frattempo lavora alle tue missioni.'}</p><div class="cd">${s.paused?'Treno in sosta':until(s.due)}</div></div>`}
+  const mine=s.ans[k][me], done=me in s.ans[k];let b='';
+  if(done)b=`<p><b>Scelta registrata.</b> Hanno risposto in ${Object.keys(s.ans[k]).length} su ${s.R.length}.</p>`;
+  else if(x.k==='toast'){const o=s.pair[k+me];b=`<p>Brindi con <b>${o?nm(o):'il Capotreno'}</b>. Entrambi brindate: +3 a testa. Se tradisci chi brinda: +5 per te, −1 per l’altro. Entrambi tradite: zero.</p><div class="row">${btn('ans','Brindo','1')}${btn('ans','Tradisco','0','g')}</div>`}
+  else if(x.k==='door')b=`<p>La porta con meno persone vale <b>+${x.x}</b>. In parità, +1 a tutti.</p><div class="row">${btn('ans','Porta d’oro','0')}${btn('ans','Porta d’argento','1','','style="background:#d9dde2"')}</div>`;
+  else if(x.k==='point')b=`<p>Se è davvero dell’altra Linea prendi 2 punti. Chi riceve più voti ne perde 2.</p><div class="pick">${others().map(p=>btn('ansp',nm(p),p,'g')).join('')}</div>`;
+  else if(x.k==='bid')b=`<p>Chi vince paga l’offerta e scopre la vera Linea di una persona a scelta. Se due offrono uguale, quell’offerta non vale.</p><div class="bids">${[0,1,2,3,4,5,6].map(i=>btn('ans',i,i,i?'':'g')).join('')}</div>`;
+  else{const v=ui.resa??=Object.fromEntries(others().map(p=>[p,s.notes[p]]).filter(a=>a[1]===0||a[1]===1));b=`<p>+1 per ogni risposta giusta, −1 per ogni errore. Chi lasci in bianco non conta. Partiamo dal tuo taccuino.</p><div>${others().map(p=>`<div class="nt">${av(p)}<span>${nm(p)}</span>${btn('resa','Alba',p+'|0','g a',`aria-pressed="${v[p]===0}"`)}${btn('resa','Ombra',p+'|1','g b',`aria-pressed="${v[p]===1}"`)}</div>`).join('')}</div>${btn('final','Consegna il verdetto')}`}
+  return `<div class="now"><h2>${x.n}</h2><p>${x.h}</p>${b}${s.close[k]<Infinity||s.due?`<div class="cd">${s.paused&&k===11?'In sosta':until(k===11?s.due:s.close[k])}</div>`:''}</div>`}
+
+const feed=n=>`<ul class="feed">${s.feed.slice(0,n).map(f=>`<li>${esc(f.x)}</li>`).join('')||'<li>Il treno è appena partito.</li>'}</ul>`;
+function tGo(){
+  const mine=s.led.filter(l=>l.p===me).slice(0,8);
+  return `${vTodo()}${vStop()}<div class="tk me">${av(me)}<div><h2>${nm(me)}</h2><span class="dim">${s.rank.indexOf(me)+1}° su ${s.R.length}</span></div><span class="pt">${s.pts[me]}</span></div>
+  ${s.S.length?btn('house',ui.house?`Sei della Linea ${L[s.f[me]]}. Tocca per nascondere`:'Tocca per vedere la tua Linea','','house '+(ui.house?'f'+s.f[me]:'')):''}
+  ${btn('modal','Cogli qualcuno sul fatto','catch','g',s.cur>=11||s.catches.filter(c=>c.p===me).length>=4?'disabled':'')}
+  <h2>Dal treno</h2>${feed(8)}${mine.length?`<h2>I tuoi punti</h2><ul class="feed">${mine.map(l=>`<li><b>${sg(l.d)}</b> ${esc(l.why)}</li>`).join('')}</ul>`:''}`}
+const MST={wait:['In attesa del testimone','ok'],jury:['Davanti alla giuria','no'],ok:['Riuscita','ok'],no:['Bocciata','no'],burn:['Bruciata','no']};
+function tMis(){return `<h2>Le tue missioni</h2><p>Tocca un biglietto per leggerlo. Le missioni si dichiarano prima dell’ultima fermata.</p>${s.mis[me].map((m,j)=>{const op=ui.mis===j;
+  return `<div class="tk gap"><button class="mis" data-a="mis" data-v="${j}" aria-expanded="${op}"><b>${m.pts}</b><span>${op?esc(m.txt):'Missione coperta'}<small>${op?'Testimone: '+nm(m.T):m.pts+' punti'}</small></span></button>${m.st!=='open'?`<span class="punch ${MST[m.st][1]}">${MST[m.st][0]}</span>`:op?(s.cur>=11?'<p>Tempo scaduto.</p>':`<div class="row">${btn('claim','Dichiaro: fatta',j,'d')}${s.swapped.has(me)?'':btn('swap','Cambiala (−1)',j,'o')}</div>`):''}</div>`}).join('')}`}
+function tNote(){return `<h2>Taccuino</h2><p>Segna i tuoi sospetti. Li vedi solo tu e li ritrovi alla Resa dei conti.</p><div>${others().map(p=>`<div class="nt">${av(p)}<span>${nm(p)}</span>${btn('note','Alba',p+'|0','g a',`aria-pressed="${s.notes[p]===0}"`)}${btn('note','Ombra',p+'|1','g b',`aria-pressed="${s.notes[p]===1}"`)}</div>`).join('')}</div>
+  <h2>Telefonate</h2>${[0,3,5,8].filter(k=>s.S[k]!=null).map(k=>btn('replay',(s.calls[k].has(me)?'Riascolta: ':'Persa: ')+ST[k].n,k,'g')).join('')||'<p class="dim">Ancora nessuna.</p>'}
+  ${s.truth&&s.bidder===me?`<div class="tk"><h3>Verità comprata</h3><p>${nm(s.truth.x)} è della Linea ${L[s.truth.f]}. Questa è certa.</p></div>`:''}${tgCard()}`}
+const flap=(key,str,len,cls='')=>{const t=str.toUpperCase().slice(0,len).padEnd(len),o=flaps[key]??t;flaps[key]=t;return `<span class="fl ${cls}">${[...t].map((c,i)=>`<i class="${o[i]!==c?'c':''}">${esc(c)}</i>`).join('')}</span>`};
+const board=(len=12)=>`<div class="bd"><div class="hd"><span>Pos.</span><span>Passeggero</span><span>Punti</span></div>${s.rank.map((p,i)=>`<div class="r" aria-label="${nm(p)} ${s.pts[p]} punti">${flap('p'+i,String(i+1).padStart(2),2)}${flap('n'+i,s.pl[p].n,len,s.phase==='end'?'f'+s.f1[p]:'')}${flap('s'+i,String(s.pts[p]).replace('-','−').padStart(3),3,'n')}</div>`).join('')}</div>`;
+const lead=()=>s.lead==null?'La Linea in testa si saprà dalla quarta fermata.':s.lead===2?'Le due Linee sono in parità.':`All’ultima fermata era in testa la Linea ${L[s.lead]}.`;
+const tBoard=()=>`<h2>Tabellone</h2>${board()}<p>${lead()}</p>${feed(14)}`;
+
+function vEnd(big){
+  const f=s.house, mx=o=>{const m=Math.max(...s.R.map(p=>o[p]));return m>0?s.R.filter(p=>o[p]===m).map(nm).join(', ')+` (${m})`:'nessuno'};
+  return `<div class="wn win${f}"><h1>Vince la Linea ${L[f]}</h1><h2>Campione: ${s.champ.map(nm).join(', ')}</h2><p>Media punti: Alba ${s.avg[0].toFixed(1).replace('.',',')}, Ombra ${s.avg[1].toFixed(1).replace('.',',')}. ${f?'Il treno si ferma alle 23:59.':'Il treno arriva a Mezzanotte.'}</p></div>
+  ${board()}<p>In arancio la Linea Alba, in azzurro la Linea Ombra. Hanno cambiato Linea <b>${s.sw.map(nm).join(' e ')}</b>. Miglior detective: <b>${mx(s.right)}</b>. Miglior maschera: <b>${mx(s.fool)}</b>.</p>
+  ${big?'':`<h2>Tutte le missioni</h2><div>${s.rank.map(p=>`<details><summary>${nm(p)}, Linea ${L[s.f1[p]]}</summary><ul>${s.mis[p].map(m=>`<li>${esc(m.txt)} <b>${m.st==='open'?'Non dichiarata':MST[m.st]?.[0]}</b></li>`).join('')}</ul></details>`).join('')}</div>${s.catches.length?`<h2>Accuse</h2><ul class="feed">${s.catches.map(c=>`<li>${nm(c.p)} a ${nm(c.x)}: «${esc(c.txt)}». ${c.r===1?'Ha ammesso.':c.r===0?'Ha negato.':'Nessuna risposta.'}</li>`).join('')}</ul>`:''}`}
+  ${s.adm.has(me)&&!tv?btn('new','Nuova partita con gli stessi passeggeri'):''}`}
+
+function vApp(){
+  if(!s.pl[me])return me?`<div class="app" style="padding-top:28px"><h1>Ritrovo il tuo biglietto</h1><p>${net.on()?'Recupero la partita, bastano pochi secondi.':'Collegamento in corso. Controlla la connessione del telefono.'}</p>${btn('forget','Non sono ancora iscritto','','g')}</div>`:vJoin();
+  if(s.phase==='lobby')return vLobby();
+  if(s.phase==='end')return `<div class="app" style="max-width:820px">${header()}${vEnd()}</div>`;
+  if(!playing())return `<div class="app">${header()}<h2>Partita in corso</h2><p>Sei iscritto: giocherai dalla prossima. Intanto segui il tabellone.</p>${board()}${feed(12)}</div>`;
+  const td=s.todo.filter(t=>t.p===me).length+(s.open>=0&&!(me in s.ans[s.open])?1:0);
+  return `<div class="app">${header()}${{go:tGo,mis:tMis,note:tNote,board:tBoard}[ui.tab]()}</div><nav class="nav">${[['go','Viaggio'],['mis','Missioni'],['note','Taccuino'],['board','Tabellone']].map(([k,l])=>btn('tab',l+(k==='go'&&td?`<i>${td}</i>`:''),k,ui.tab===k?'on':'')).join('')}</nav>`}
+
+function vTv(){
+  const P=Object.keys(s.pl).filter(p=>s.pl[p].out!==s.g), snd=AC?.state==='running'?'':btn('sound','Attiva i suoni');
+  const hd=`<header><h1>Notturno 2359</h1>${snd}<span class="clk" id="clk"></span></header>`;
+  if(s.phase==='lobby')return `<div class="tv">${hd}<main><div class="sd"><h2>Inquadra e sali a bordo</h2>${demo?'':`<div class="qr">${qr(link())}</div>`}<p>Codice partita: <b>${esc(room)}</b></p></div><div class="sd"><h2>A bordo in ${P.length}</h2><div class="row">${P.map(p=>`<span class="row" style="gap:8px;font-size:1.3em">${av(p)} ${nm(p)}</span>`).join('')||'<p>Ancora nessuno.</p>'}</div></div></main></div>`;
+  if(s.phase==='end')return `<div class="tv">${hd}<div class="gap">${vEnd(true)}</div></div>`;
+  const k=s.open, x=ST[k];
+  return `<div class="tv">${hd}<main>${board(12)}<div class="sd"><div>${k>=0?`<h2>${x.n}</h2><p>${x.h}</p><div class="cd">${until(k===11?s.due:s.close[k])}</div><p>Hanno risposto in ${Object.keys(s.ans[k]).length} su ${s.R.length}.</p>`:`<h2>${s.cur<0?'In partenza':'Prossima: '+ST[Math.min(s.S.length,11)].n}</h2><div class="cd">${s.paused?'In sosta':until(s.due)}</div>`}</div><p><b>${lead()}</b></p>${feed(innerWidth>860?6:10)}</div></main>
+  <ol class="rt">${[...ST.map(a=>a.n),'Mezzanotte'].map((a,i)=>`<li class="${i<s.cur?'p':i===s.cur?'c':''}">${a}</li>`).join('')}</ol></div>`}
+
+const DUR=[['20','Prova lampo, 20 minuti'],['60','1 ora'],['120','2 ore'],['180','3 ore'],['240','4 ore'],['till','Fino alle 23:45 di oggi']];
+function modal(){
+  const m=ui.modal;if(!m)return '';
+  const wrap=h=>`<div class="ov"><div class="box" role="dialog" aria-modal="true">${h}${btn('close','Chiudi','','o')}</div></div>`;
+  if(m.ask)return `<div class="ov"><div class="box" role="alertdialog" aria-modal="true"><h2>${m.t}</h2><p>${m.x}</p><div class="row">${btn('yes',m.y,'','d')}${btn('close','Annulla','','o')}</div></div></div>`;
+  if(m==='rules')return wrap(RULES());
+  if(m==='preview')return wrap(`<h2>Qui è solo un’anteprima</h2><p>Le partite vere, con i telefoni di tutti, funzionano dopo aver pubblicato il file su GitHub Pages. Da qui puoi provare il gioco completo con nove passeggeri finti.</p>${btn('demo','Prova da solo','','d')}`);
+  if(m==='catch')return s.R?wrap(`<h2>Cogli sul fatto</h2><p>Chi sta svolgendo una missione, e quale? Ti restano ${4-s.catches.filter(c=>c.p===me).length} accuse.</p><div class="pick">${others().map(p=>btn('cx',nm(p),p,ui.cx===p?'d':'o',`aria-pressed="${ui.cx===p}"`)).join('')}</div><label for="guess">Che cosa stava facendo?</label><input id="guess" data-d="guess" maxlength="90" value="${esc(ui.d.guess)}" placeholder="Voleva farmi dire una parola">${btn('catch','Accusa','','d')}`):'';
+  if(m==='regia'){
+    const P=Object.keys(s.pl).filter(p=>s.pl[p].out!==s.g), W=s.S.length;
+    return wrap(`<h2>Regia</h2><p>Da qui non si vede nulla di segreto: potete giocare anche voi.</p>
+    ${demo?'':`<details><summary>Invito e tabellone</summary><div class="gap"><div class="qr">${qr(link())}</div><div class="row">${btn('copy','Copia invito','','o')}${btn('copy','Copia link tabellone','tv','o')}</div><p class="sm">Apri il link del tabellone sul computer collegato alla TV.</p></div></details>`}${tgRegia(P)}
+    ${s.phase==='lobby'?`<label for="mazzo">Mazzo di missioni</label><select id="mazzo" data-d="deck"><option value="prova" ${ui.d.deck==='prova'?'selected':''}>Simulazione</option><option value="capodanno" ${ui.d.deck==='capodanno'?'selected':''}>Capodanno, sigillato</option></select><label for="durata">Durata</label><select id="durata" data-d="dur">${DUR.map(([v,l])=>`<option value="${v}" ${ui.d.dur===v?'selected':''}>${l}</option>`).join('')}</select>
+      <p>${P.length<MIN?`Servono almeno ${MIN} passeggeri, siete in ${P.length}.`:`Siete in ${P.length}. Chi si iscrive dopo la partenza gioca dalla prossima.`}</p>${btn('start','Fai partire il treno','','d',P.length<MIN?'disabled':'')}
+      <details><summary>Passeggeri</summary>${P.map(p=>`<div class="nt" style="border-color:#c9ab80">${av(p)}<span>${nm(p)}</span>${p===me||s.adm.has(p)?'<span></span>':btn('co','Organizza',p,'o')}${p===me?'<span></span>':btn('kick','Togli',p,'o')}</div>`).join('')}</details>`
+    :s.phase==='play'?`<p>Fermata ${Math.max(0,s.cur+1)} di 12.${s.paused?' Treno in sosta.':''}</p>${btn('next',W<12?'Vai subito a: '+ST[W].n:'Chiudi e rivela i risultati',W,'d')}${btn(s.paused?'resume':'pause',s.paused?'Riparti':'Metti in sosta (cena, brindisi)','','o')}${btn('new','Annulla e ricomincia','','o')}`
+    :btn('new','Nuova partita','','d')}`)}
+  return ''}
+function vCall(){
+  const c=ui.call;if(!c)return '';
+  const face=`<svg viewBox="0 0 120 120" class="${c.up?'':'pic'}" width="120" style="margin:auto" aria-hidden="true"><circle cx="60" cy="60" r="60" fill="#ffd23f"/><path d="M14 98q46-44 92 0a60 60 0 0 1-92 0z" fill="#4a0f1f"/><circle cx="60" cy="58" r="24" fill="#f0c49a"/><path d="M36 60a24 24 0 0 0 48 0q-10 8-24 4-14 4-24-4z" fill="#fbf1e0"/><path d="M34 46q26-14 52 0l-3-20q-23-12-46 0z" fill="#141113"/><path d="M32 46q28-13 56 0v6q-28-10-56 0z" fill="#a5182a"/></svg>`;
+  return `<div class="ov call" role="dialog" aria-modal="true"><div>${face}<h2 style="margin-top:20px">${c.up?'Il Capotreno':'Numero sconosciuto'}</h2><p class="dim">${c.up?ST[c.k].n:'Il Notturno 2359 ti sta chiamando'}</p></div>
+  ${c.up?`<p class="say" id="say">${esc(s.callText(me,c.k).slice(0,c.n))}</p><div class="row">${btn('voice','Ascolta all’orecchio','','g')}${btn('hang','Riaggancia')}</div>`:`<p class="say">Copri lo schermo: il messaggio è solo per te.</p><div class="row">${btn('hang','Rifiuta','','','style="background:#d7263d;color:#fff"')}${btn('answer','Rispondi','','','style="background:#5fd07a"')}</div>`}</div>`}
+
+/* ───────── ciclo ───────── */
+let busy=false,again=false;
+function render(){
+  if(busy){again=true;return}busy=true;
+  s=compute(clock());s.notes={};for(const e of evs)if(e.k==='note'&&e.p===me&&e.g===s.g)s.notes[e.x]=e.v;
+  react();
+  const bar=demo?`<div class="demo"><span>Prova con passeggeri finti</span>${s.phase==='play'?btn('skip','Prossima fermata'):''}${btn('tv',tv?'Torna al telefono':'Vedi il tabellone TV')}${btn('exit','Esci')}</div>`:'';
+  paint('app','#app',bar+(!room?vHome():tv?vTv():vApp()));
+  paint('ov','#ov',room&&!tv?vCall()||modal():modal());
+  const k=[room,me,tv,s.phase,ui.tab,ui.back].join();if(k!==screenKey){screenKey=k;scrollTo(0,0)}
+  tick();busy=false;if(again){again=false;setTimeout(render)}
+}
+/* non ridisegna mentre un dito è sullo schermo, altrimenti il tocco andrebbe perso */
+let hold=0;addEventListener('pointerdown',()=>hold=Date.now(),true);for(const x of['pointerup','pointercancel'])addEventListener(x,()=>setTimeout(()=>{if(hold){hold=0;if(room)render()}},60),true);
+function paint(key,sel,h){
+  if(last[key]===h||Date.now()-hold<900)return;last[key]=h;const el=$(sel),a=document.activeElement,id=a?.id,inside=el.contains(a),p=inside&&'selectionStart' in a?a.selectionStart:null,op=[...el.querySelectorAll('details')].map(d=>d.open),sc=el.querySelector('.box')?.scrollTop;
+  el.innerHTML=h;[...el.querySelectorAll('details')].forEach((d,i)=>op.length===el.querySelectorAll('details').length&&(d.open=op[i]));if(sc)el.querySelector('.box')&&(el.querySelector('.box').scrollTop=sc);
+  if(inside&&id){const n=document.getElementById(id);n?.focus();if(p!=null)try{n.setSelectionRange(p,p)}catch{}}
+}
+function tick(){document.querySelectorAll('[data-u]').forEach(x=>x.textContent=mmss(+x.dataset.u-clock()));const c=$('#clk');if(c)c.textContent=new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}
+let stopSeen=null,todoSeen=null;
+function react(){
+  const id=s.g+':'+(s.phase==='play'?s.cur:s.phase);
+  if(stopSeen!==null&&stopSeen!==id&&s.phase!=='lobby'){
+    if(tv||s.open>=0||s.phase==='end')chime();
+    if(s.phase==='end'){ui.call=null;ring(false);ui.modal=null}
+    if(!tv&&s.open>=0&&playing()){ui.tab='go';ui.modal=null;ui.resa=null}
+    if(s.phase==='play'&&s.cur<0){ui.mis=-1;ui.house=false;ui.modal=null;ui.tab='go'}
+  }
+  stopSeen=id;
+  if(s.phase==='lobby'&&ui.call){ui.call=null;ring(false)}
+  if(!tv&&s.phase==='play'&&playing()&&!ui.call){
+    const k=[0,3,5,8].find(k=>s.S[k]!=null&&!s.calls[k].has(me));
+    if(k!=null){ui.call={k,up:false,n:0};ui.modal=null;ring(true)}
+  }
+  const n=playing()&&s.phase==='play'?s.todo.filter(t=>t.p===me).map(t=>t.type+(t.m?.key||t.c?.i||'')).join():'';
+  if(todoSeen!==null&&n&&n!==todoSeen&&n.length>todoSeen.length&&!tv){tone(880,0,.3);navigator.vibrate?.(150);toast('Serve una tua decisione: guarda in Viaggio')}
+  todoSeen=n;
+}
+setInterval(()=>{if(!room){return}if(demo)bots();render();tg.tick();if(++beat%3===0)tg.find()},1000);let beat=0;
+let typing;function typeOut(){clearInterval(typing);typing=setInterval(()=>{const c=ui.call;if(!c?.up){clearInterval(typing);return}const t=s.callText(me,c.k);c.n=Math.min(t.length,c.n+2);const el=$('#say');if(el)el.textContent=t.slice(0,c.n);if(c.n>=t.length)clearInterval(typing)},45)}
+
+/* ───────── passeggeri finti ───────── */
+const BOT=['Ada','Bruno','Carla','Dario','Elsa','Fabio','Gaia','Ivo','Lia'];
+function startDemo(){
+  net.shut();demo=true;room='PROVA';me='tuuuuuuu';tv=false;logs={};evs=[];rebuild();stopSeen=null;ui.call=null;ui.modal=null;ui.tab='go';flaps={};
+  const t=clock()-1000;logs[me]=[{i:'a0',t,g:1,k:'join',n:'Tu',h:0},{i:'a1',t,g:1,k:'admin'}];
+  BOT.forEach((n,i)=>logs['bot'+i+'aaaa']=[{i:'b'+i,t:t+i+1,g:1,k:'join',n}]);rebuild();demoStart()}
+function demoStart(){emit(me,'start',{seed:uid(12),r:Object.keys(logs),deck:'demo',int:35000,first:4000})}
+function bots(){
+  if(s.phase!=='play')return;const r=n=>Math.floor(Math.random()*n),B=s.R.filter(p=>p!==me);
+  for(const t of s.todo)if(t.p!==me&&!r(6)){
+    if(t.type==='ver')emit(t.p,'ver',{c:t.m.key,ok:r(4)?1:0});else if(t.type==='jury')emit(t.p,'jury',{c:t.m.key,ok:r(2)});
+    else if(t.type==='catch'){const m=s.mis[t.p].find(m=>m.st==='open');emit(t.p,'catchr',{c:t.c.i,m:m&&r(2)?m.j:-1})}
+    else emit(t.p,'pick',{x:s.R.find(x=>x!==t.p)})}
+  if(s.open>=0){const k=s.open,x=ST[k].k;for(const p of B)if(!(p in s.ans[k])&&!r(7)){const o=s.R.filter(q=>q!==p);
+    emit(p,'ans',{s:k,v:x==='toast'?+(r(5)>1):x==='door'?r(2):x==='point'?o[r(o.length)]:x==='bid'?r(7):Object.fromEntries(o.map(q=>[q,r(5)?s.f[q]:1-s.f[q]]))})}}
+  if(s.cur>=0&&s.cur<11&&!r(8)){const p=B[r(B.length)],m=s.mis[p].filter(m=>m.st==='open');if(m.length)emit(p,'claim',{m:m[r(m.length)].j})}
+  if(s.cur>0&&s.cur<11&&!r(60)){const p=B[r(B.length)],o=s.R.filter(q=>q!==p);emit(p,'catch',{x:o[r(o.length)],txt:'Secondo me volevi farmi dire una parola.'})}
+}
+
+/* ───────── ingresso ───────── */
+async function enter(code,who){
+  demo=false;room=code;tv=who==='tv';const old=store.get('n2359:'+code);logs=old?.logs||{};evs=[];rebuild();me=tv?null:who||old?.me||null;stopSeen=null;ui.call=null;ui.modal=null;flaps={};
+  if(tv){navigator.wakeLock?.request?.('screen').catch(()=>{});tvId=store.get('n2359:tv')||'tv'+uid(6);store.set('n2359:tv',tvId)}else navigator.storage?.persist?.().catch(()=>{});tg.fresh=Date.now();save();render();
+  try{await net.open(code)}catch{toast('Questo browser non permette il collegamento sicuro. Apri il sito da https.')}}
+function route(){const m=/^#([A-Z2-9]{8})(?:-(tv|[a-z0-9]{8}))?$/.exec(location.hash);if(m&&!preview){if(room!==m[1]||(m[2]&&m[2]!==me)||tv!==(m[2]==='tv'))enter(m[1],m[2])}else if(!demo){net.shut();room=null;tv=false;render()}}
+const ask=(t,x,y,f)=>{ui.modal={ask:1,t,x,y,f};render()};
+const copy=async t=>{try{await navigator.clipboard.writeText(t);toast('Link copiato')}catch{toast(t)}};
+const A={
+  create(){if(preview){ui.modal='preview';return render()}const c=uid(8,'ABCDEFGHJKLMNPQRSTUVWXYZ23456789');ui.boss=c;location.hash=c},
+  open(v){location.hash=v},demo(){ui.modal=null;startDemo()},exit(){demo=false;room=null;tv=false;me=null;ui.call=null;ring(false);ui.modal=null;render()},
+  tv(){tv=!tv;ui.call=null;ring(false);render()},skip(){emit(me,'next',{s:s.S.length})},
+  back(){ui.back=!ui.back;ui.d.pin='';render()},
+  join(){const n=ui.d.name.trim(),p=ui.d.pin;if(!n)return toast('Scrivi il tuo nome');if(!/^\d{4}$/.test(p))return toast('Il codice deve avere 4 cifre');
+    if(Object.values(s.pl).some(x=>x.n.toLowerCase()===n.toLowerCase()))return toast('Questo nome è già a bordo. Se sei tu, usa «Sono già iscritto»');
+    const first=ui.boss===room;me=uid(8);emit(me,'join',{n,h:hash(me+p)});if(first)emit(me,'admin');ui.d.pin=''},
+  relog(){const w=ui.d.who,x=s.pl[w];if(!x)return toast('Scegli il tuo nome');if(x.h!==hash(w+ui.d.pin)){ui.pinOk++;return toast(ui.pinOk>4?'Troppi tentativi, chiedi a un organizzatore':'Codice sbagliato')}if(ui.pinOk>4)return;me=w;ui.back=false;ui.d.pin='';save();render()},
+  forget(){me=null;save();render()},
+  tggo(){store.set('n2359:tg'+me,1);setTimeout(render,300)},
+  async tgtest(){toast(await tg.say(me,'Prova del Capotreno: se leggi questo, ti posso raggiungere.')?'Avviso inviato: blocca il telefono e controlla':'Invio non riuscito. Riprova tra poco')},
+  async boton(){const tok=(ui.d.tok||'').trim();if(!/^\d+:[\w-]{20,}$/.test(tok))return toast('Il token non sembra completo: ricopialo da @BotFather');
+    try{const x=await tg.api(tok,'getMe');if(!x.ok)return toast('Telegram non riconosce questo token');ui.d.tok='';emit(me,'bot',{tok,un:x.result.username});toast('Bot collegato')}catch{toast('Telegram non risponde. Riprova tra poco')}},
+  botoff(){ask('Scolleghi il bot?','Nessuno riceverà più avvisi a telefono bloccato.','Scollega',()=>emit(me,'bot',{tok:''}))},
+  mail(){location.href='mailto:?subject='+encodeURIComponent('Il mio biglietto per il Notturno 2359')+'&body='+encodeURIComponent('Il mio link personale per rientrare in partita:\n\n'+link(me)+'\n\nNon inoltrarlo: chi lo apre vede le mie missioni.')},
+  copy(v){copy(link(v))},sound(){wakeAudio();setTimeout(()=>{chime();render()},100)},
+  tab(v){ui.tab=v;ui.house=false;ui.mis=-1;render()},house(){ui.house=!ui.house;render()},mis(v){ui.mis=ui.mis===+v?-1:+v;render()},
+  modal(v){ui.modal=v;render()},close(){ui.modal=null;render()},yes(){const f=ui.modal.f;ui.modal=null;f()},
+  claim(v){const m=s.mis[me][v];ask('Dichiari la missione?',`${nm(m.T)} riceverà il testo e deciderà se confermare. Se l’hai inventata, è un bluff: rischi 2 punti.`,'Dichiaro',()=>emit(me,'claim',{m:+v}))},
+  swap(v){ask('Cambi missione?','Costa 1 punto e puoi farlo una sola volta a partita.','Cambio',()=>emit(me,'swap',{m:+v}))},
+  ver(v){const [c,ok]=v.split('|');emit(me,'ver',{c,ok:ok?1:0})},jury(v){const [c,ok]=v.split('|');emit(me,'jury',{c,ok:ok?1:0})},
+  catchr(v){const [c,m]=v.split('|');emit(me,'catchr',{c,m:+m})},pick(v){emit(me,'pick',{x:v});ui.tab='note';render()},
+  cx(v){ui.cx=v;render()},catch(){if(!ui.cx)return toast('Scegli chi accusare');if(!ui.d.guess.trim())return toast('Scrivi che cosa stava facendo');emit(me,'catch',{x:ui.cx,txt:ui.d.guess.trim().slice(0,90)});ui.cx=null;ui.d.guess='';ui.modal=null;toast('Accusa inviata');render()},
+  ans(v){emit(me,'ans',{s:s.open,v:+v})},ansp(v){emit(me,'ans',{s:s.open,v})},
+  resa(v){const [p,x]=v.split('|');ui.resa[p]===+x?delete ui.resa[p]:ui.resa[p]=+x;render()},
+  final(){const v={...ui.resa};ask('Consegni il verdetto?',`Hai indicato ${Object.keys(v).length} persone su ${s.R.length-1}. Dopo non si cambia.`,'Consegno',()=>emit(me,'ans',{s:11,v}))},
+  note(v){const [p,x]=v.split('|');emit(me,'note',{x:p,v:s.notes[p]===+x?2:+x})},
+  answer(){ring(false);ui.call.up=true;render();typeOut()},replay(v){ui.call={k:+v,up:true,n:0};render();typeOut()},
+  voice(){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s.callText(me,ui.call.k));u.lang='it-IT';u.pitch=.7;u.rate=.95;speechSynthesis.speak(u)}catch{}},
+  hang(){ring(false);try{speechSynthesis.cancel()}catch{}const k=ui.call.k;ui.call=null;if(!s.calls[k]?.has(me))emit(me,'ack',{s:k});else render()},
+  start(){const P=Object.keys(s.pl).filter(p=>s.pl[p].out!==s.g);let min=+ui.d.dur;if(ui.d.dur==='till'){const d=new Date();d.setHours(23,45,0,0);min=(d-Date.now())/60000;if(min<20)return toast('Mancano meno di 20 minuti alle 23:45: scegli una durata')}
+    if(P.length<MIN)return;ui.modal=null;emit(me,'start',{seed:uid(16),r:P,deck:ui.d.deck,int:Math.round(min*60000/12),first:60000})},
+  co(v){emit(me,'co',{x:v});toast('Ora può usare la regia')},kick(v){ask('Togli '+nm(v)+'?','Non parteciperà a questa partita.','Togli',()=>emit(me,'kick',{x:v}))},
+  next(v){ask(+v<12?'Prossima fermata?':'Chiudi la partita?',+v<12?'Vale per tutti, da subito.':'Si contano i verdetti già consegnati e si scoprono le Linee.','Procedi',()=>emit(me,'next',{s:+v}))},
+  pause(){emit(me,'pause');ui.modal=null;render()},resume(){emit(me,'resume');ui.modal=null;render()},
+  new(){ask('Nuova partita?','Punti, Linee e missioni si azzerano. Le persone restano iscritte.','Ricomincia',()=>{ui.resa=null;ui.house=false;ui.mis=-1;flaps={};emit(me,'new',{g:s.g+1});if(demo)demoStart()})}
+};
+document.addEventListener('click',e=>{hold=0;wakeAudio();const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a]?.(b.dataset.v)});
+const keep=e=>{const k=e.target.dataset?.d;if(k)ui.d[k]=e.target.value};document.addEventListener('input',keep);document.addEventListener('change',keep);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ui.modal)A.close()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){ui.house=false;ui.mis=-1}else{tg.fresh=Date.now();if(!demo)net.wake();if(tv)navigator.wakeLock?.request?.('screen').catch(()=>{})}if(room)render()});
+addEventListener('online',()=>net.wake());addEventListener('hashchange',route);
+window.__n={compute,get s(){return s},get evs(){return evs}};
+rebuild();route();
+}
+</script>
+</body>
+</html>
